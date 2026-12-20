@@ -10,6 +10,13 @@ main,header>div,footer{width:min(94%,1020px);margin:auto}header>div,.row,nav{dis
 nav{margin-bottom:17px}nav button{flex:1;padding:12px 0}nav span{font-size:13px;margin-left:10px;font-weight:500}button.active,button.primary,button.primary:hover:enabled{background:#00796d;color:white;border-color:#00796d}.panel,dialog{border:1px solid #dfe7eb;border-radius:18px;background:white;padding:26px;box-shadow:0 6px 18px #14354606}.single{max-width:800px;margin:auto}.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.tag{color:#006d62;background:#e4f6f1;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:bold}h2{font-size:21px;line-height:1.55;margin:19px 0 22px;font-weight:600}article{font:17px/1.72 Georgia,serif}article p{border-top:1px dashed #cad6dc;padding-top:14px;margin:14px 0 0}
 .opts{display:grid;gap:10px}.opt{display:flex;gap:14px;text-align:left;align-items:center;font-size:17px;font-weight:500;padding:12px 15px}.opt b{font-size:13px;border-radius:50%;background:#edf2f5;min-width:29px;line-height:29px;text-align:center}.opt em{margin-left:auto;font:700 13px sans-serif;white-space:nowrap}.good{background:#e6f8ef;color:#006947;border-color:#40b383}.bad{background:#fff0ed;color:#ac3826;border-color:#e17d6b}.result{margin-top:18px;border-radius:12px;padding:16px}.result p{color:#19344a;margin:7px 0 0}.bottom{margin-top:20px}.primary{min-width:132px}.bottom button:disabled{opacity:.4}footer{text-align:center;padding:22px 0}dialog{width:min(94%,680px);color:inherit}dialog::backdrop{background:#10283780}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:7px;margin:15px 0}.grid button{padding:8px 0}.current{outline:2px solid #23455b}select{max-width:60%;padding:6px}.dots{display:flex;gap:6px;margin-top:14px}.dots button{flex:1;padding:5px}.blank{color:#008575;border-bottom:2px solid;display:inline-block;min-width:65px;text-align:center}
 @media(max-width:760px){.dual{display:block}.dual aside{margin-bottom:12px}.panel,dialog{padding:17px}.hero{padding:17px;margin-top:14px}.hero svg{right:-75px;opacity:.55}.stats{max-width:83%}.stats b{font-size:24px}nav{gap:6px}nav span{display:block;margin:0}nav button{padding:7px 0}header>div{height:58px}h2{font-size:19px}.opt{font-size:16px}button{padding:8px 11px}.bottom{gap:5px}.primary{min-width:100px}.result{padding:12px}article{font-size:16px}}
+#filters{margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:7px}
+#filters button{font-size:14px;padding:6px 12px;flex:auto}
+#filters small{color:inherit;margin-left:6px;font-weight:400}
+article{white-space:pre-line;overflow-wrap:anywhere}
+article h4{font:700 13px "Segoe UI",sans-serif;color:#00796d;letter-spacing:1px;margin:16px 0 -6px}
+.grid{margin:6px 0 16px}
+@media(max-width:760px){#filters{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#filters button{font-size:13px;padding:5px 1px}#filters small{display:block;margin:0;font-size:11px}#filters.reading{grid-template-columns:repeat(2,1fr)}}
 </style>
 <header><div><strong><span>◢</span> TOEIC <span>800</span> Lab</strong><button onclick="list()">☷　問題一覧</button></div></header>
 <main>
@@ -25,7 +32,7 @@ nav{margin-bottom:17px}nav button{flex:1;padding:12px 0}nav span{font-size:13px;
 </svg>
 <div class="stats"><small>学習の進捗　 /　GOAL 800</small><div id="score" class="row"></div><div class="track"><i id="bar"></i></div></div>
 </section>
-<nav id="nav"></nav><div id="quiz"></div>
+<nav id="nav"></nav><div id="filters"></div><div id="quiz"></div>
 </main>
 <footer id="note"></footer>
 <dialog id="picker"></dialog>

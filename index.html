@@ -10,6 +10,13 @@ main,header>div,footer{width:min(94%,1020px);margin:auto}header>div,.row,nav{dis
 nav{margin-bottom:17px}nav button{flex:1;padding:12px 0}nav span{font-size:13px;margin-left:10px;font-weight:500}button.active,button.primary,button.primary:hover:enabled{background:#00796d;color:white;border-color:#00796d}.panel,dialog{border:1px solid #dfe7eb;border-radius:18px;background:white;padding:26px;box-shadow:0 6px 18px #14354606}.single{max-width:800px;margin:auto}.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.tag{color:#006d62;background:#e4f6f1;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:bold}h2{font-size:21px;line-height:1.55;margin:19px 0 22px;font-weight:600}article{font:17px/1.72 Georgia,serif}article p{border-top:1px dashed #cad6dc;padding-top:14px;margin:14px 0 0}
 .opts{display:grid;gap:10px}.opt{display:flex;gap:14px;text-align:left;align-items:center;font-size:17px;font-weight:500;padding:12px 15px}.opt b{font-size:13px;border-radius:50%;background:#edf2f5;min-width:29px;line-height:29px;text-align:center}.opt em{margin-left:auto;font:700 13px sans-serif;white-space:nowrap}.good{background:#e6f8ef;color:#006947;border-color:#40b383}.bad{background:#fff0ed;color:#ac3826;border-color:#e17d6b}.result{margin-top:18px;border-radius:12px;padding:16px}.result p{color:#19344a;margin:7px 0 0}.bottom{margin-top:20px}.primary{min-width:132px}.bottom button:disabled{opacity:.4}footer{text-align:center;padding:22px 0}dialog{width:min(94%,680px);color:inherit}dialog::backdrop{background:#10283780}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:7px;margin:15px 0}.grid button{padding:8px 0}.current{outline:2px solid #23455b}select{max-width:60%;padding:6px}.dots{display:flex;gap:6px;margin-top:14px}.dots button{flex:1;padding:5px}.blank{color:#008575;border-bottom:2px solid;display:inline-block;min-width:65px;text-align:center}
 @media(max-width:760px){.dual{display:block}.dual aside{margin-bottom:12px}.panel,dialog{padding:17px}.hero{padding:17px;margin-top:14px}.hero svg{right:-75px;opacity:.55}.stats{max-width:83%}.stats b{font-size:24px}nav{gap:6px}nav span{display:block;margin:0}nav button{padding:7px 0}header>div{height:58px}h2{font-size:19px}.opt{font-size:16px}button{padding:8px 11px}.bottom{gap:5px}.primary{min-width:100px}.result{padding:12px}article{font-size:16px}}
+#filters{margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:7px}
+#filters button{font-size:14px;padding:6px 12px;flex:auto}
+#filters small{color:inherit;margin-left:6px;font-weight:400}
+article{white-space:pre-line;overflow-wrap:anywhere}
+article h4{font:700 13px "Segoe UI",sans-serif;color:#00796d;letter-spacing:1px;margin:16px 0 -6px}
+.grid{margin:6px 0 16px}
+@media(max-width:760px){#filters{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#filters button{font-size:13px;padding:5px 1px}#filters small{display:block;margin:0;font-size:11px}#filters.reading{grid-template-columns:repeat(2,1fr)}}
 </style>
 <header><div><strong><span>◢</span> TOEIC <span>800</span> Lab</strong><button onclick="list()">☷　問題一覧</button></div></header>
 <main>
@@ -25,7 +32,7 @@ nav{margin-bottom:17px}nav button{flex:1;padding:12px 0}nav span{font-size:13px;
 </svg>
 <div class="stats"><small>学習の進捗　 /　GOAL 800</small><div id="score" class="row"></div><div class="track"><i id="bar"></i></div></div>
 </section>
-<nav id="nav"></nav><div id="quiz"></div>
+<nav id="nav"></nav><div id="filters"></div><div id="quiz"></div>
 </main>
 <footer id="note"></footer>
 <dialog id="picker"></dialog>
@@ -450,6 +457,64 @@ Which target was achieved?|Cost reduction only/Timely returns only/Both targets/
 Why will the deposit remain the same?|To measure the effect of earlier reminders/To increase packaging costs/To shorten the return period/To end the trial immediately|isolate the effect は影響を切り分けること。保証金を固定し通知タイミングだけを変えて検証する。`.split('\n\n'))
 
 ;
+const extras=`
+You may hear drilling during the first hour of the day. We have reserved two rooms on the fourth floor for anyone scheduled to speak with customers by phone during that period. To book one, select “Window Project” on the internal calendar and include the expected length of your call.
+I have also slipped a set of discussion cards into the first parcel. The author prepared them for an event at our store last month, and several readers have found the questions on community gardening particularly useful. You are welcome to photocopy the cards for members who are still waiting for their books.
+At the end of the class, each participant will leave with two versions of the same photograph, one for a mobile storefront and the other suitable for a printed brochure. We will keep the files on our server for one week so that you can download them at your convenience.
+9:28 Jules — Could you also check whether the museum still wants the vegetarian meals in a separate container? Last time, the labels came loose in the cooler. 9:31 Mina — I've just spoken to the coordinator. Use green boxes for those meals and put a list of ingredients inside each lid.
+Passengers continuing beyond Porton should be aware that connecting services will not be held for late arrivals. If you miss a connection as a result of the maintenance work, a station attendant can validate your ticket for the next available train. Seat reservations, however, cannot be carried over automatically.
+During the first week, the coordinator will work with an experienced interviewer to develop a consistent system for recording place names. Several districts have similar names in English, and errors in the preliminary survey made it difficult to distinguish journeys within a district from those that crossed district boundaries.
+You can check the status of your request in the account section of our mobile app. A gray calendar icon indicates that the request is awaiting review. Once the icon turns blue, you will be able to select a date for automatic reactivation or change the date if your assignment ends early.
+The school approached the market after a teacher brought her class to a harvesting session in June. Students were particularly interested in the roof's rainwater collection system. They now plan to compare the amount of water needed by plants growing in shallow containers with that used by plants in the schoolyard.
+For orders placed through the portal, your department code will appear automatically when you sign in. Employees who have changed departments recently should verify this code before completing an order. Correcting an allocation after the monthly accounts have closed may delay reimbursement by an entire billing cycle.
+To make it easier for visitors to locate demonstrations, we are preparing a digital map with a brief description of each booth. If you have changed your demonstration times since submitting your application, send the revised schedule to the program editor by Tuesday. Printed signs have already gone to press.
+Several mentors had suggested extending the program by a month. That option would have put the final assessment in the middle of our busiest production period, when few senior employees are available to evaluate trainees. The revised schedule allows us to retain the original assessment date and give each trainee a longer assignment.
+If you need a quiet place to prepare for the medical conference, the small lounge beside reception is open around the clock. We have placed a printer there for guests who need copies of their presentations. Please ask the night manager for the access code when you check in.
+For reports containing charts, we recommend checking that adjacent sections remain distinguishable when converted to shades of gray. Thin vertical lines sometimes disappear when pages are reduced to booklet size. Our staff can prepare a single test page at the counter if you are uncertain about the result.
+Bea — Make sure Sam uses the file marked “final.” The earlier version included orders that were subsequently canceled. Ali — I'll move that version into the archive and send him a direct link. Bea — Good. We should also keep a printed summary handy in case the meeting room has a poor wireless connection.
+A diagram on the booking page identifies desks near windows and those with extra space for reference materials. Please choose carefully, as staff cannot move a reservation to another desk once a session has started. Readers who finish early can release their desks by scanning their cards again on the way out.
+Drivers will carry a revised checklist showing which crates must be returned to the depot for cleaning. Please separate empty crates from damaged ones and mark the latter with red tape. On our last run, the crew spent nearly half an hour sorting containers that had been stacked together behind a store.
+The panel will give particular consideration to productions that involve residents who have never appeared on stage. Applicants are encouraged to describe how they will recruit participants and what support will be available during rehearsals. A sample budget from a previous production can be downloaded from the council's website.
+Members also discussed whether to place a tablet near the entrance. Two other clinics reported that patients often needed help using a shared device, which took receptionists away from the desk. The committee agreed to revisit the idea only if the number of incomplete forms remains high during the trial.
+To help dealers estimate how many replacements to keep on hand, we have added a stock indicator to our store directory. A green circle beside a dealer's name means replacements were available at the start of the business day. We recommend calling before traveling, especially if you intend to exchange several units.
+One presentation that drew especially strong interest described how a coastal community adapted a disused freight line for passenger service. The session attracted more questions online than the moderator could address during the event. Written responses from the engineering team will be added to the recording later this month.
+Please note that desks arrive in flat cartons and must be stored indoors. We can supply a diagram of the carton dimensions so that you can check whether the largest pieces will fit in your elevator. Our driver is permitted to unload at a single entrance only.|The lift is being serviced, so please use the side entrance beside the training room. Our caretaker can unlock it from seven in the morning and will check the cartons against the packing list before signing.
+Guests on the walking tour should wear comfortable shoes. The route includes a steep lane and a short flight of stone steps. There is a break near the town archives, where visitors may consult a street map dating from the early twentieth century.|We have a postcard showing the house where he lived, but the name of the street has changed. If the guide has time during the break, we would appreciate some help identifying its present location.
+All rooms are on the ground floor. Drinks may be served in the foyer, but only water is permitted inside the meeting rooms. A small refrigerator is available behind the reception desk for groups that make arrangements in advance.|Several delegates will arrive directly from the airport with luggage. Is there somewhere they can leave their bags during the screening? We would also appreciate access to the refrigerator for the cartons of juice we plan to serve during the break.
+Access to special events is controlled by the membership number printed beneath the barcode on each card. When a membership is renewed or upgraded, the number stays the same. Please avoid creating a second account, as doing so may result in duplicate renewal notices.|I checked my bank statement this morning and the full upgrade fee has already been charged. I have included a copy of the transaction record and a screenshot of the message that appeared when I tried to book.
+The first batch of rolls must be ready for the school delivery at eight thirty. Use the smaller oven for the rolls and leave the larger one available for the rye bread. The driver will collect both orders from the rear entrance.|Mia: I'll label the trays before Ken arrives so he knows which rolls belong to the school order. Ken: Thanks. I still have the list of classes from last week, so I can sort the bags by classroom.
+If a trip spans two accounting periods, submit a single claim using the date of return. List expenses in chronological order and attach a brief description of any business meetings held outside the official program. Claims missing this information will be returned for revision.|The purpose of the meeting was to discuss an extension of the client's advertising contract. My colleague joined us for coffee afterward, but I have excluded her purchase from the receipts submitted for reimbursement.
+Please wrap each roll in moisture-resistant paper. Our receiving area is connected to the theater by an uncovered walkway, and we cannot always move fabric into the costume department as soon as it arrives. Mark the shade number on both ends of each package.|We have kept the original wrapping and left the rolls in the receiving area. The building manager can provide access on weekday mornings, but the loading bay is reserved for the scenery crew after lunch.
+Recordings are normally posted on the student portal within one working day. Students who change courses should allow an additional day for their new materials to appear. For exercises involving a partner, the instructor can arrange a brief online practice session during office hours.|I will be visiting a supplier this week and expect to return on Friday evening. I could join a practice session the following Monday and would be happy to prepare a sample purchasing agreement in advance.
+Visitors should enter through the avenue lobby and sign in with the building attendant. The leasing office can provide a floor plan showing the position of electrical outlets. Any changes to interior partitions must be approved in writing before contractors begin work.|We use wide monitors and will need to check whether the existing outlets can serve eight workstations. Could you have a copy of the floor plan ready for us and mark any walls that cannot be moved?
+For orders intended as gifts, an individual presentation case is included with each pen. A proof showing the exact text will be available in your account before engraving begins. Please check the spelling carefully, as our staff cannot verify personal names against company records.|The proof in my account shows the correct date for the dinner, so please leave that line as it is. I would appreciate a revised image before the machines start, as I need to forward it to our events coordinator.
+`.trim().split('\n')
+
+;
+extras.push(...`
+Field note from a grower — When the service was announced, I was concerned that the crates might arrive too late for our first shipment of strawberries. The dispatcher now calls a week before the expected picking date and adjusts our booking if the fruit is ripening faster than usual. That flexibility has allowed us to accept an additional order from a supermarket without having to find space for empty containers during the winter.
+Message from the resort manager — Our guests typically stay for five nights, and many spend their afternoons away from the property. Please arrange for the front desk to explain the offer when guests arrive. A card left on a bedside table may be overlooked until the first cleaning visit has already taken place. I would also like a weekly breakdown of how many credits are used at the poolside restaurant compared with the main dining room.
+Note to neighboring tenants — Our café on the ground floor uses twelve kilograms a week, and the bakery upstairs usually needs nine. If we arrange for the bags to arrive on the same morning, I can accept them at our counter. Please send me the name of the person who will come downstairs to collect the bakery's share. We have space to hold it until lunchtime but will need the counter for our afternoon service.
+Resident comment — My preference is for proposal B. I run a repair shop across the street from the depot, and customers regularly ask where they can leave their bicycles while shopping. Only this design preserves the covered area beside the old ticket office. I would like the planners to clarify whether that area would remain accessible when the building itself was closed. The drawings show a gate but do not indicate its hours of operation.
+Dealer feedback — Several customers who bought touring models in the spring have since returned for luggage racks and waterproof bags. We had underestimated the demand for these accessories and sold out twice in July. Before placing our winter order, we would welcome information about the routes that customers intend to ride. Someone planning a weekend trip nearby is likely to need quite different equipment from a cyclist preparing for a month abroad.
+Supervisor's note — Call 814 illustrates how a representative can calm a frustrated customer without promising a delivery date. Please consider it for the next workshop. The caller agreed to training use at the end of the conversation.|Quality team reply — We located the example and noticed that the customer mentions a neighbor's address while explaining the delivery problem. We will edit that section as well. Please check the library on Friday for the approved version.
+Hill Pool notice — Please enter through the side door on Mill Road while contractors are working near the main entrance. Towels are available to rent at the desk, and lockers require a refundable coin deposit.|Member message — I visited yesterday and found the side entrance easily. The attendant suggested bringing a spare coin because the change machine is temporarily out of order. The path from the bus stop takes about five minutes on foot.
+Publisher's note — The second printing includes a foldout map illustrating how three operators divided a business district into lunch routes. Owners of the first printing can download the map from the same page as the fee tables.|Reader review — I used the worksheet to plan for a street festival last month. It helped me see that ordering enough fresh produce for the entire weekend on Friday would leave too little room in my refrigerator for drinks.
+Timetable excerpt — Route 8 leaves Harbor Street at 8:10 a.m. Central Square arrival: formerly 8:35, now 8:40. The express coach to the industrial park leaves Central Square at 8:42. Boarding closes one minute before departure.|Commuter email — It takes me at least four minutes to walk from the bus stop to the coach platform. Could you recommend an earlier service from Harbor Street? My monthly coach pass is valid only on the express.
+Contest desk message — A reader has asked whether a diagram showing the position of a rain barrel may accompany the photographs. Several balconies are too narrow for the entire watering system to appear in a single picture.|Editor reply — Please accept one diagram as part of the written description. It must fit on the same page as the text. Let readers know that labels identifying plants are welcome, but their names and addresses should appear only on the entry form.
+The hotel is a short walk from the convention center. A courtesy vehicle will be available for speakers transporting display materials, but space must be reserved on the accommodation form.|Morning sessions begin at eight thirty. Speakers should report to the audiovisual desk at least thirty minutes before their own presentations to test their equipment.|I am traveling with a demonstration unit that is too heavy to carry across the pedestrian bridge. I have marked the relevant box on the form and indicated the dimensions of the case.
+Changes to images must be submitted at the original resolution. The design team checks each replacement against the size of the space reserved for it before issuing another proof.|The old route runs across private land that is no longer open to hikers. Please make sure the dotted line around the orchard remains visible when the map is reduced.|I have also checked the legend and the emergency contact numbers. Both match the notices already posted at the trail entrance, so no further corrections are necessary.
+Volunteers should bring refillable bottles. A supply of drinking water will be available near the finish line, but the paper cups at the stations are reserved for runners.|Two additional volunteers will arrive at eight to relieve anyone who needs a short break. Requests for relief should go through the coordinator rather than directly to the new arrivals.|I have left a printed copy of the revised assignments in each supply box. Please initial the sheet when you collect your vest so the coordinator can identify any gaps before the race starts.
+All equipment is inspected in the customer's presence at handover. Please allow fifteen minutes for this procedure and make sure a member of the production team is available to sign the inspection sheet.|The studio is above a furniture store. Use the freight elevator at the back of the building and ask for the production assistant when you reach the second floor.|We are photographing a collection of glass objects and need to soften the reflections on their surfaces. Could you include the standard instruction sheet for adjusting the brightness of the lamps?
+Candidates receive a single invitation containing the names of both interviewers. Any change made after an invitation has been issued should be explained briefly in the replacement message.|The engineering department has reserved the small conference room for all morning interviews. Sales staff should bring a copy of the regional account summary for the practical exercise.|Max has already completed the written assessment, so there is no need to send another copy. Please allow ten minutes at the end of the meeting for questions about the position.
+The offer is available in stores and online through Sunday. If an item is returned, the refund will reflect the share of the discount originally applied to that item.|The boots are available for collection today. The remaining items will be transferred from another branch and should be ready for pickup within two working days.|Customer: Can I collect everything together when the last item arrives? Agent: Certainly. We hold completed orders for five days and will send a text message as soon as the full order is ready.
+The catalog lists each newspaper under the name it used when the issue appeared. Several titles changed ownership during the 1930s and were subsequently renamed.|Visitors may save up to ten pages from a reel to a personal storage device. Staff can demonstrate the scanning controls at the start of a research appointment.|The theater program mentions a review in the Evening Record, but I cannot find that title in the current directory. Could someone help me identify the reel I should request when I arrive?
+The ground floor contains a reception area and three meeting rooms that can be reserved by any department. Access to the upper floors requires an activated staff badge.|Write your full name and destination department on each label. Boxes without this information will be held in the loading area until their owners can be identified.|I have already updated my badge details with reception and reserved a meeting room for the new team's orientation. The files include the handouts for that meeting, so I will need them early.
+Changes must be completed before the original flight departs. A quotation alone does not secure a seat, and fares may change until the revised itinerary has been issued.|One checked bag is included. A vegetarian meal has been requested, and an aisle seat has been assigned near the front of the cabin.|I can transfer the meal request to either service, although the same seat may no longer be available. Please reply before the office closes today so I can check the current seating plan.
+For consistency, count only containers issued during the first week of the trial. Record returns by scanning the label at the counter, even when customers leave several containers together.|Staff reported that customers often remembered the containers only when they received the scheduled notification. Several asked whether they could arrange to receive the message before their regular weekend shopping trip.|Please use the same branches and run the second trial for the same number of weeks. I would like a separate note on any scanning difficulties so that we can distinguish missing records from genuinely late returns.
+`.trim().split('\n'))
+
+;
 const groups=[[],[]], questions=[]
 let seed=1329
 function add(group,row){
@@ -469,13 +534,25 @@ function add(group,row){
 let topic,tip
 for(const line of grammar.split('\n')){
  if(line.startsWith('#')){[topic,tip]=line.slice(1).split('|');continue}
- const group={mode:0,num:groups[0].length,topic,tip,items:[]}
+ const num=groups[0].length
+ const category=topic==='接続詞と前置詞'?([41,42,44,45,49].includes(num)?'接続詞':'前置詞'):
+  topic==='比較と数量'?([65,66,69].includes(num)?'数量表現':'比較'):topic
+ const group={mode:0,num,topic:category,tip,items:[]}
  groups[0].push(group)
  add(group,line)
 }
 for(const passage of passages){
  const [topic,body,...rows]=passage.split('\n')
- const group={mode:1,num:groups[1].length,topic,body,items:[]}
+ const num=groups[1].length
+ const docs=body.split(' // ')
+ const extra=extras[num].split('|')
+ if(num>=30&&num<40)docs.push(...extra)
+ else {
+  if(extra.length!==docs.length)throw Error(topic)
+  extra.forEach((s,i)=>docs[i]+='\n'+s)
+ }
+ const category=['','シングル','ダブル','トリプル'][docs.length]+'パッセージ'
+ const group={mode:1,num,topic,docs,category,items:[]}
  groups[1].push(group)
  for(const row of rows)add(group,row)
 }
@@ -489,17 +566,43 @@ const answer=x=>state.answers[x.id]
 const status=x=>!answer(x)?'':answer(x)===x.correct?'good':'bad'
 const misses=()=>questions.filter(x=>status(x)==='bad')
 const letters='ABCD'
+const categoryOf=g=>g.category||g.topic
+const categories=groups.map(gs=>[...new Set(gs.map(categoryOf))])
+const filter=n=>state.filters?.[n]||''
+const selected=n=>groups[n].filter(g=>!filter(n)||categoryOf(g)===filter(n)).flatMap(g=>g.items)
+function setFilter(n,value){
+ state.filters??=['','']
+ state.filters[n]=value
+}
+function pick(index){
+ setFilter(mode,categories[mode][index]||'')
+ const items=selected(mode)
+ go((items.find(x=>!answer(x))||items[0]).id)
+}
+function showFilters(){
+ const box=el('filters')
+ box.className=mode===1?'reading':''
+ if(mode===2){box.innerHTML='';return}
+ box.innerHTML=['',...categories[mode]].map((name,i)=>{
+  const gs=groups[mode].filter(g=>!name||categoryOf(g)===name)
+  const count=gs.filter(g=>g.items.every(answer)).length
+  return `<button class="${filter(mode)===name?'active':''}" onclick="pick(${i-1})">${name||'すべて'}<small>${count}/${gs.length}</small></button>`
+ }).join('')
+}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(state))}catch{saved=false}
 }
 function go(id,review=false,again=false){
+ const samePassage=q.group===questions[id].group&&q.group.mode===1
  q=questions[id]
  retry=again
  mode=review?2:q.group.mode
+ if(!review&&filter(mode)&&filter(mode)!==categoryOf(q.group))setFilter(mode,'')
  if(!review){state.mode=mode;state.pos[mode]=id}
  save()
  render()
- window.scrollTo(0,0)
+ if(samePassage&&innerWidth<=760)document.querySelector('#quiz section').scrollIntoView()
+ else window.scrollTo(0,0)
 }
 function tab(n){
  if(n===2){
@@ -523,11 +626,13 @@ function step(d){
   else tab(2)
   return
  }
- const next=questions[q.id+d]
- if(next?.group.mode===mode)go(next.id)
+ const items=selected(mode)
+ const next=items[items.indexOf(q)+d]
+ if(next)go(next.id)
  else list()
 }
 function render(){
+ showFilters()
  const done=questions.filter(answer).length,wrong=misses().length
  el('score').innerHTML='<div><b>'+done+'</b> / 250 問</div><div>正答率　<b>'+(done?Math.round(100*(done-wrong)/done):'–')+'</b> %</div>'
  el('bar').style.width=done/2.5+'%'
@@ -540,11 +645,11 @@ function render(){
   return
  }
  const g=q.group,a=retry?null:answer(q),ok=a===q.correct,review=mode===2
- const first=review?queue.indexOf(q)===0:q===groups[mode][0].items[0]
- const last=review?q===queue.at(-1):questions[q.id+1]?.group.mode!==mode
+ const items=review?queue:selected(mode)
+ const first=q===items[0],last=q===items.at(-1)
  const title=(g.mode?'大問 ':'問題 ')+(g.num+1)+(g.mode?' / 50':' / 100')
  box.className=g.mode?'dual':'single'
- box.innerHTML=(g.mode?`<aside class="panel"><div class="row"><span class="tag">${title}</span><small>PART 7</small></div><h2 lang="en">${g.topic}</h2><article lang="en">${g.body.split(' // ').map(s=>'<p>'+s+'</p>').join('')}</article></aside>`:'')+
+ box.innerHTML=(g.mode?`<aside class="panel"><div class="row"><span class="tag">${title}</span><small>${g.category}</small></div><h2 lang="en">${g.topic}</h2><article lang="en">${g.docs.map((s,i)=>(g.docs.length>1?'<h4>DOCUMENT 0'+(i+1)+'</h4>':'')+'<p>'+s.replace('\n','\n\n')+'</p>').join('')}</article></aside>`:'')+
  `<section class="panel">
  <div class="row"><span class="tag">${g.mode?'設問 '+(q.sub+1)+' / 3':title}</span><small>${review?'復習 '+(queue.indexOf(q)+1)+' / '+queue.length:g.mode?'READING':'PART 5　'+g.topic}</small></div>
  ${g.mode&&!review?'<div class="dots">'+g.items.map(x=>'<button class="'+status(x)+(x===q?' current':'')+'" onclick="go('+x.id+')">'+(x.sub+1)+(status(x)==='good'?' ✓':status(x)?' ×':'')+'</button>').join('')+'</div>':''}
@@ -563,11 +668,11 @@ function list(n=mode===2?q.group.mode:mode){
  const dialog=el('picker')
  dialog.innerHTML=`<div class="row"><b>問題一覧</b><button onclick="el('picker').close()">閉じる</button></div>
  <nav class="dots"><button class="${n?'':'active'}" onclick="list(0)">文法 100問</button><button class="${n?'active':''}" onclick="list(1)">長文 50大問</button></nav>
- <small>✓ 全問正解　× 誤答あり　• 途中</small><div class="grid">${groups[n].map(g=>{
+ <small>✓ 全問正解　× 誤答あり　• 途中</small>${categories[n].map(name=>'<div><b>'+name+'</b></div><div class="grid">'+groups[n].filter(g=>categoryOf(g)===name).map(g=>{
  const c=g.items.some(x=>status(x)==='bad')?'bad':g.items.every(answer)?'good':''
  const target=g.items.find(x=>!answer(x))||g.items[0]
  return '<button title="'+g.topic+'" class="'+c+(g===q.group?' current':'')+'" onclick="el(\'picker\').close();go('+target.id+')">'+(g.num+1)+(c==='good'?'✓':c?'×':g.items.some(answer)?'•':'')+'</button>'
- }).join('')}</div><button onclick="resetAll()">記録をリセット</button>`
+ }).join('')+'</div>').join('')}<button onclick="resetAll()">記録をリセット</button>`
  if(!dialog.open)dialog.showModal()
 }
 function resetAll(){

@@ -16,8 +16,25 @@ const {chromium}=require('playwright-core'), assert=require('node:assert')
  assert((await p.innerText('#quiz')).includes('ありません'))
  await click('header button')
  await click('dialog nav button:last-child')
- await click('.grid button:last-child')
+ await p.locator('.grid button').last().click()
  assert.equal(await p.evaluate(()=>q.id),247)
+ assert.equal(await p.locator('article p').count(),3)
+ await p.evaluate(()=>{
+  for(const n of [1,0]){
+   tab(n)
+   for(const [i,name] of categories[n].entries()){
+    document.querySelectorAll('#filters button')[i+1].click()
+    const xs=selected(n)
+    if(q!==(xs.find(x=>!answer(x))||xs[0]))throw Error('resume '+name)
+    go(xs[0].id)
+    for(const [j,x] of xs.entries()){
+     if(q!==x||categoryOf(q.group)!==name||document.documentElement.scrollWidth>innerWidth)throw Error(name)
+     if(j<xs.length-1)step(1)
+    }
+   }
+   pick(-1)
+  }
+ })
  await p.evaluate(()=>{
  for(const x of questions){
  go(x.id)
