@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEIC 800 Lab | 英語トレーニング</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#19344a;font:15px/1.65 "Segoe UI","Yu Gothic UI",sans-serif}header{background:white;border-bottom:1px solid #dfe7eb}
+main,header>div,footer{width:min(94%,1020px);margin:auto}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header>div{height:70px}strong{font-size:20px;letter-spacing:-.5px}strong span{color:#008474}button,select{cursor:pointer;background:white;color:inherit;font:inherit;font-weight:600;border:1px solid #d8e2e6;border-radius:10px;padding:9px 15px}button:hover:enabled,select:hover{border-color:#028877;background:#eefaf6}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #f9b65d}
+.hero{margin:24px 0 16px;background:#113c49;color:white;border-radius:20px;position:relative;overflow:hidden;padding:24px 30px}.hero svg{position:absolute;right:0;bottom:0;height:100%}.stats{position:relative;max-width:55%}small,.muted,footer{color:#637889;font-size:13px}.stats small{color:#b2ded9;letter-spacing:1px}.stats b{font:700 30px/1.4 "Segoe UI",sans-serif}.track{background:#ffffff30;margin-top:12px;height:7px;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:#66e4be}
+nav{margin-bottom:17px}nav button{flex:1;padding:12px 0}nav span{font-size:13px;margin-left:10px;font-weight:500}button.active,button.primary,button.primary:hover:enabled{background:#00796d;color:white;border-color:#00796d}.panel,dialog{border:1px solid #dfe7eb;border-radius:18px;background:white;padding:26px;box-shadow:0 6px 18px #14354606}.single{max-width:800px;margin:auto}.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.tag{color:#006d62;background:#e4f6f1;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:bold}h2{font-size:21px;line-height:1.55;margin:19px 0 22px;font-weight:600}article{font:17px/1.72 Georgia,serif}article p{border-top:1px dashed #cad6dc;padding-top:14px;margin:14px 0 0}
+.opts{display:grid;gap:10px}.opt{display:flex;gap:14px;text-align:left;align-items:center;font-size:17px;font-weight:500;padding:12px 15px}.opt b{font-size:13px;border-radius:50%;background:#edf2f5;min-width:29px;line-height:29px;text-align:center}.opt em{margin-left:auto;font:700 13px sans-serif;white-space:nowrap}.good{background:#e6f8ef;color:#006947;border-color:#40b383}.bad{background:#fff0ed;color:#ac3826;border-color:#e17d6b}.result{margin-top:18px;border-radius:12px;padding:16px}.result p{color:#19344a;margin:7px 0 0}.bottom{margin-top:20px}.primary{min-width:132px}.bottom button:disabled{opacity:.4}footer{text-align:center;padding:22px 0}dialog{width:min(94%,680px);color:inherit}dialog::backdrop{background:#10283780}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:7px;margin:15px 0}.grid button{padding:8px 0}.current{outline:2px solid #23455b}select{max-width:60%;padding:6px}.dots{display:flex;gap:6px;margin-top:14px}.dots button{flex:1;padding:5px}.blank{color:#008575;border-bottom:2px solid;display:inline-block;min-width:65px;text-align:center}
+@media(max-width:760px){.dual{display:block}.dual aside{margin-bottom:12px}.panel,dialog{padding:17px}.hero{padding:17px;margin-top:14px}.hero svg{right:-75px;opacity:.55}.stats{max-width:83%}.stats b{font-size:24px}nav{gap:6px}nav span{display:block;margin:0}nav button{padding:7px 0}header>div{height:58px}h2{font-size:19px}.opt{font-size:16px}button{padding:8px 11px}.bottom{gap:5px}.primary{min-width:100px}.result{padding:12px}article{font-size:16px}}
+</style>
+<header><div><strong><span>◢</span> TOEIC <span>800</span> Lab</strong><button onclick="list()">☷　問題一覧</button></div></header>
+<main>
+<section class="hero">
+<svg viewBox="0 0 460 160" aria-hidden="true">
+<circle cx="338" cy="75" r="52" fill="#ffc573"/>
+<path fill="#24616a" d="M0 160L110 68 168 113 242 52 301 134 410 53 460 93V160"/>
+<path fill="#34988d" d="M60 160L158 103 202 121 287 27 404 160"/>
+<path fill="#b4efe2" d="M245 73L287 27 330 76 292 59 279 70 272 58Z"/>
+<path fill="#15776f" d="M283 160L361 101 389 120 460 83V160"/>
+<path stroke="white" stroke-width="2" stroke-dasharray="4 5" fill="none" d="M118 164Q195 139 230 139T263 113Q206 101 287 76"/>
+<path stroke="white" stroke-width="2" d="M287 29V5"/><path fill="#fb8565" d="M288 5L315 12 288 19Z"/>
+</svg>
+<div class="stats"><small>学習の進捗　 /　GOAL 800</small><div id="score" class="row"></div><div class="track"><i id="bar"></i></div></div>
+</section>
+<nav id="nav"></nav><div id="quiz"></div>
+</main>
+<footer id="note"></footer>
+<dialog id="picker"></dialog>
+<script>const passages=[]
+;
+const grammar=`
+#品詞|空所の前後を見て、名詞を限定する語と、動作や程度を説明する語を区別しましょう。
+The revised schedule is now _ available.|publicly public publicity publicize|「一般に公開されている」。形容詞 available の程度・範囲を示す副詞が必要。public は形容詞、publicity は名詞。
+We appreciate your _ in resolving this dispute.|assistance assistively assistive assisted|「紛争解決へのご協力に感謝します」。所有格 your の後で appreciate の目的語になる名詞が必要。assistive は「補助的な」という形容詞。
+The board found the proposal financially _.|viable viability viably survive|find＋目的語＋形容詞で「提案が実行可能だと判断した」。financially は補語の形容詞を修飾する。
+All samples undergo a _ inspection.|thorough thoroughly thoroughness through|冠詞と inspection の間には形容詞。「徹底的な検査」で、through は「〜を通って」。
+Sales rose _ after the redesign.|sharply sharp sharpen sharpness|自動詞 rose を「急激に」と説明する副詞。a sharp rise なら名詞の前なので形容詞。
+The unexpected _ of the shipment surprised our staff.|arrival arrive arrived arrives|The と of の間が主語の中心。形容詞 unexpected の直後には「到着」を表す名詞を使う。arrived は動詞の過去形・過去分詞。
+Our new printers operate almost _.|silently silence silent silencer|operate はここでは「稼働する」。almost が「無音で」という副詞をさらに限定する。
+The transition proved more _ than expected.|costly cost costs expensively|prove は「〜だと判明する」で補語が必要。costly は ly で終わっても「費用のかかる」という形容詞。
+We need written _ before issuing a refund.|authorization authorize authorized authoritative|written が修飾するのは「承認」という名詞。authoritative は「権威のある」。
+The two branches are _ managed.|independently independence independent depend|「別々に運営される」。受動態 are managed の間で管理方法を表すので副詞。
+#時制・態|時を示す語を探し、主語が動作をする側か受ける側かを確認しましょう。
+By next June, we _ the entire fleet.|will have replaced/replace/had replaced/have replacing|未来の期限までに全車両の入れ替えが完了する見込み。by＋未来の時点には未来完了が合う。
+Since the merger, revenue _ by ten percent.|has grown/grew/will grow/growing|合併時から現在までの変化なので現在完了。revenue は単数扱い。
+When I arrived yesterday, the last bus _.|had already left/has already left/is already leaving/will already leave|昨日の到着より前に出発済み。「過去より前」の出来事は had＋過去分詞。
+Each application _ by two independent reviewers next week.|will be assessed/will assess/has assessed/assessing|申請書は審査を受ける側。next week があるので未来の受動態を使う。
+Please call me as soon as the courier _.|arrives/will arrive/arrive/has arriving|時を表す副詞節では未来のことも現在形。courier は単数なので s を付ける。
+At noon yesterday, technicians _ the network when the alarm sounded.|were testing/are testing/have tested/will test|警報が鳴った瞬間に進行中だった作業。過去進行形で背景を述べる。
+The contract _ in 2019 and remains in effect.|was signed/has been signed/signed/is signing|2019年という終了した時点なので過去形。契約は締結される側なので受動態。
+Our software _ automatically every night.|updates/updating/have updated/update|毎晩の習慣的な動作は現在形。software は不可算名詞で三人称単数。
+The lobby is unavailable because it _ right now.|is being renovated/renovates/has renovated/was renovating|今まさに改装されているので be being＋過去分詞。工事中で使えない理由になる。
+Until she retired last May, Ms. Park _ here for thirty years.|had worked/has worked/will work/works|過去の退職時点まで続いた勤務。期間 for thirty years を伴う過去完了。
+#主語と代名詞|前置詞句をいったん外し、主語の中心語と代名詞の指す相手を確認しましょう。
+Neither of the proposed dates _ convenient for me.|is be being have|neither は「どちらも〜ない」。正式な文では単数扱いで、dates に引きずられない。
+A number of clients _ requested printed receipts.|have has is was|a number of は「多数の」で複数扱い。the number of「数」なら単数。
+The number of vacant units _ fallen steadily.|has have are were|主語は住戸そのものではなく数を示す number。単数なので has fallen。
+The director, along with her assistants, _ attending today.|is are be have|along with 以下は補足。主語の director 一人に合わせて is attending。
+Employees must submit _ own travel claims.|their theirs them themselves|own と名詞の前には所有格。「各自の旅費請求書」という意味になる。
+The consultant prepared the estimates _ without any help.|herself hers she her|文の主要部分は完成済み。本人が自力で作ったと強調する再帰代名詞を置く。
+This year's expenses exceed _ of last year.|those that it this|比較対象は昨年の複数の expenses。名詞の反復を避ける those of を使う。
+One copier is downstairs and _ is in reception. We have only two.|the other/another/others/the others|2台のうち残りの特定の1台は the other。another は不特定のもう1台。
+Anyone who _ a badge must report it immediately.|loses/lose/losing/have lost|who の先行詞 anyone は単数。関係節内の動詞も三人称単数形になる。
+Please send a copy to both Martin and _.|me I my mine|both A and B が前置詞 to の目的語。Martin を外して to me と考える。
+#動詞の語法|動詞ごとに、後ろに続く形をひとまとまりで覚えましょう。
+We look forward to _ you in Osaka.|meeting meet met meets|look forward to の to は前置詞。「会うこと」を動名詞で表す。
+The supplier agreed _ the damaged items.|to replace/replacing/replace/replaced|agree to do で「〜することに同意する」。交換を引き受けたという意味。
+Please avoid _ sensitive data on shared devices.|storing/store/stored/to store|avoid は動名詞を目的語に取る。「保存することを避ける」。
+The manager made us _ the calculations twice.|check checking checked checks|使役の make＋人＋原形。「私たちに検算させた」。受動態なら were made to check。
+The policy allows staff _ from home twice a week.|to work/work/working/worked|allow＋人＋to do で「人が〜するのを認める」。人を置かない場合は allow working も可能。
+We had the locks _ after the break-in.|changed change changing changes|have＋物＋過去分詞で「物を〜してもらう」。錠は交換される側。
+The committee recommended that the vote _ postponed.|be is was being|提案の that 節で「延期されるべき」と述べる仮定法現在。単数でも原形 be を用いる。
+We are considering _ a second location.|opening open opened opens|consider doing で「〜を検討する」。2店舗目を開くことが検討対象。
+Remember _ the safe before you leave tonight.|to lock/locked/lock/having locked|今夜これから行う施錠は remember to do。remember doing は過去の行為を覚えている意味。
+The workshop enabled us _ waste significantly.|to reduce/reducing/reduce/reduced|enable＋人＋to do で「人が〜できるようにする」。研修の効果を表す。
+#接続詞と前置詞|空所の後ろが名詞句か、主語と動詞を含む節かを見分けましょう。
+_ the heavy rain, the outdoor concert went ahead.|Despite Although Because Even|後ろは名詞句 the heavy rain。雨でも開催したという逆接には前置詞 despite。
+_ demand exceeded expectations, we added a second session.|Because/Despite/Due to/Regardless of|demand exceeded という節が増設の理由。due to の後ろなら名詞が必要。
+Applications will be rejected _ all fields are completed.|unless despite during without|「全欄を埋めない限り却下」。unless は if ... not に相当し、後ろに節を取る。
+The shop will remain closed _ the renovation.|during while where whereas|改装という期間内の休業を表す。during＋名詞で、while なら通常は節が続く。
+We sent a reminder _ nobody would miss the deadline.|so that/even though/because of/in spite of|「誰も期限を逃さないように」という目的。so that＋主語＋助動詞の形。
+_ our flagship store is profitable, the suburban outlets are losing money.|Whereas/Despite/Unlike/During|黒字と赤字の対比。両方に主語と動詞があるので接続詞 whereas。
+All fees must be paid _ Friday at the latest.|by until since throughout|支払いが完了すべき期限は by。「金曜までずっと」という継続の until は合わない。
+The help desk will stay open _ midnight.|until by within since|stay open は状態の継続。深夜まで開いている終点を until で示す。
+_ receiving your payment, we will dispatch the order immediately.|Upon/Although/Unless/Whereas|upon doing は「〜するとすぐに」。入金を発送のきっかけとして示す。
+Please keep this receipt _ you need to return the item.|in case/in spite of/due to/as a result of|返品が必要になる場合に備える意味。in case の後ろに完全な節が続く。
+#関係詞|先行詞と、関係節の中で欠けている要素を調べましょう。
+The architect _ designed this building won an award.|who whom whose where|人を表す architect が designed の主語。目的格 whom は使えない。
+We need a vendor _ prices remain stable.|whose who which whom|prices の持ち主が vendor。「その業者の価格」と結ぶ所有格 whose。
+The warehouse in _ the parts are stored is leased.|which that where what|前置詞 in の目的語として場所を受ける which。in which 全体で where に相当。
+The candidate to _ we offered the job declined.|whom who whose which|offer the job to 人 の to が前に出た形。前置詞直後で人を受ける目的格。
+The train was canceled, _ forced us to take a taxi.|which that what where|コンマの前の出来事全体を受けて「その結果」と説明する非制限用法。
+This is the office _ I first met our CEO.|where which what whose|I met our CEO は文として完成。足りないのは「その場所で」という副詞の働き。
+June was the month _ orders peaked.|when who what whose|orders peaked に時の情報を加える。the month を受ける when は in which と同じ働き。
+_ you decide will affect the entire team.|Whatever/However/Whenever/Wherever|decide の目的語を含む「あなたが決めることは何でも」が文全体の主語になる。
+Only applicants _ qualifications match our needs will be contacted.|whose whom which who|qualifications の前に「応募者の」を補う。match の主語は複数の qualifications。
+We received three bids, two of _ exceeded our budget.|which them that whom|three bids のうち2件を補足する関係節。them だと独立した文同士をコンマだけで結ぶことになる。
+#比較と数量|比較の基準や、名詞が数えられるかどうかに注目しましょう。
+This route is considerably _ than the coastal road.|shorter shortest short shortly|than が比較の目印。considerably は比較級を強め「かなり短い」となる。
+Of all the models tested, this one is the _ efficient.|most more much many|全機種の中で一番という最上級。長い形容詞 efficient の前に most を置く。
+The new battery lasts twice _ long as the old one.|as so more than|倍数＋as＋原級＋as で「〜の2倍長く」。後半の as と対になる。
+The sooner we start, the _ we can finish.|earlier earliest early promptly|the 比較級, the 比較級で「早く始めるほど早く終わる」。early の比較級は earlier。
+There were _ complaints this quarter than last quarter.|fewer little few least|complaints は数えられる複数名詞。than があるので few の比較級を使う。
+We have very _ information about the delay.|little few many several|information は不可算。「ほとんどない」は very little。few は複数の可算名詞向け。
+_ of the equipment has been inspected.|Most Many Several Both|equipment は不可算で has とも一致。most of なら数にも量にも使える。
+The rent is far _ expensive than we anticipated.|more most very much|far は比較級を強調する語。expensive の比較級には more が必要。
+No other branch processes as _ orders as this one.|many much more most|as ... as の間は原級。orders は複数の件数なので many を置く。
+Each of the six teams has _ own budget.|its theirs it itself|予算を持つのは各チーム。単数の無生物を受ける所有格 its を own の前に置く。
+#分詞|修飾される名詞と動作の関係が能動か受動かを考えましょう。
+Customers _ to cancel should contact reception.|wishing wished wishes wish|顧客自身が希望するので who wish を現在分詞に短縮。主節の動詞は should contact。
+The documents _ to this email are confidential.|attached attaching attach attaches|書類は添付されるもの。which are attached から関係代名詞と be を省いた形。
+_ in 1985, the firm now employs 600 people.|Founded Founding Founds Found|会社は設立された側。文頭の分詞句の意味上の主語は the firm。
+The results were deeply _ to investors.|disappointing disappointed disappoint disappointment|結果は失望を引き起こす側。投資家の気持ちなら investors were disappointed。
+Passengers were _ by the sudden change.|confused confusing confuse confusion|乗客が困惑させられたと表す。by 以下が原因で、変化の性質なら confusing。
+_ the audit, we submitted our findings.|Having completed/Have completed/To completing/Completed|提出より先に監査を終えたことを完了分詞で示す。主語 we が監査を行う側。
+Please replace any _ packaging before shipment.|damaged damaging damage damages|発送前に交換するのは損傷を受けた包装。damaging なら他に害を与える意味。
+The road _ to the factory is closed.|leading led leads lead|道が工場へ「通じている」。which leads to の短縮で、主節の動詞は is。
+When _ correctly, this tool can last a decade.|used using uses use|when this tool is used の主語と be が省略された形。道具は使われる側。
+We noticed several files _ from the cabinet.|missing missed miss misses|notice＋目的語＋補語で「ファイルがないと気づいた」。missing はあるべき場所にない状態。
+#仮定法と倒置|条件がいつのことか、文頭の語によって語順が変わるかを確認しましょう。
+If we had more space now, we _ another desk.|would install/have installed/had installed/installing|現在の事実に反する仮定。if 節の過去形 had に would＋原形で応じる。
+Had we known of the strike, we _ earlier yesterday.|would have left/will leave/would leave/have left|Had we known は If we had known の倒置。過去の実現しなかった結果は would have＋過去分詞。
+_ you require assistance, please dial zero.|Should Were Had Would|Should＋主語＋原形は「万一〜なら」という丁寧な条件表現。if you should require と同じ。
+Never before _ such rapid growth.|have we seen/we have seen/we saw/we see|否定表現が文頭に出ると助動詞を主語の前へ。現在完了の have が移動する。
+Only after the audit _ the error.|did we discover/we discovered/we discover/we had discovered|Only after で始まる限定表現を前置したので主節を倒置。did の後は原形。
+If the shipment arrives tomorrow, we _ production on Monday.|will resume/would have resumed/resumed/had resumed|実現可能な未来の条件。if 節は現在形、月曜の予定を述べる主節は未来形。
+I wish I _ more time to review the contract right now.|had have has having|今の時間不足を残念に思う表現。wish の後で現在の事実と異なる願望を過去形にする。
+Were the budget larger, we _ a second designer.|could hire/can hire/had hired/hiring|Were the budget larger は If the budget were larger。「雇えるのに」は could＋原形。
+Not until Friday _ available.|were the results/the results were/the results are/the results have been|Not until が文頭なので主語と be を逆にする。「金曜になってようやく結果が出た」。
+If he had checked the figures, he _ the discrepancy last night.|would have noticed/notices/will notice/has noticed|昨夜の反実仮想。had checked に対応する結果は would have＋過去分詞。
+#ビジネス表現|動詞や形容詞と一緒に使う前置詞まで、例文の形で覚えましょう。
+All contractors must comply _ local regulations.|with to for at|comply with 規則で「規則に従う」。似た意味の adhere なら to と組み合わせる。
+Ms. Lee is responsible _ training new staff.|for to of with|担当する業務は responsible for＋名詞・動名詞。to の後には報告先の人が来る。
+We apologize _ any inconvenience caused.|for with at from|謝罪の理由は apologize for。謝罪する相手を示すときは to を使う。
+The final price depends _ the quantity ordered.|on at by into|depend on で「〜次第である」。価格を左右する条件が発注数量。
+The warranty is valid _ two years from purchase.|for at by on|有効な期間の長さを for で示す。起点は後半の from purchase が表す。
+The hotel is within walking distance _ the station.|of by with into|within walking distance of で「〜から徒歩圏内」。基準地点を of でつなぐ。
+We have run _ printer paper and need to order more.|out of/away from/over to/up against|run out of は在庫を使い切ること。追加注文が必要という後半が手掛かり。
+Please refrain _ using phones during the lecture.|from of at with|refrain from doing は「〜を控える」。使用を遠慮してほしいという丁寧な依頼。
+This discount applies _ orders over $500.|to at of into|apply to は「〜に適用される」。apply for は職や許可などに申し込むこと。
+The launch was postponed _ account of a supply shortage.|on by in with|on account of＋名詞で「〜が理由で」。供給不足が延期の原因を表す。
+`.trim()
+
+;
+passages.push(...`Office memo • Northbridge
+From Monday, the east entrance will be reserved for construction crews replacing the lobby windows. Staff may enter through the garage using their usual badges, but visitors must check in at the west gate, where a temporary reception desk has been installed. Anyone expecting a delivery should give the driver the address of our loading bay on Pine Street. The work was scheduled to end on Thursday. However, a shipment of glass has been delayed, so please follow these arrangements through Friday.
+Why was the memo written?|To explain temporary access rules/To recruit construction staff/To announce a relocation/To distribute new badges|冒頭の工事に続き、社員・来客・配送業者の入口を案内している。移転や入館証の変更はない。
+Where should a client arriving for a meeting go?|The west gate/The garage/The east entrance/Pine Street|商談客は visitors に該当する。garage は社員、Pine Street は配送業者用。
+What caused the schedule to change?|A late shipment/A staffing shortage/A broken gate/Bad weather|However 以降の glass has been delayed が根拠。木曜終了の予定が金曜まで延びた。
+
+Customer email • Willow Books
+Dear Mr. Ortiz, Thank you for ordering twelve copies of Urban Gardens for your reading circle. We have eight in stock and can send them today. The publisher expects to supply the balance on May 14. Because you selected economy delivery, our system normally holds an order until every item is ready. As your group meets on May 10, I have arranged two shipments at no additional charge. If you prefer to collect the first eight copies in person, please call before our courier arrives at 3 p.m.
+What is unusual about this order?|It will be sent in installments/It includes a free book/It requires advance payment/It must be collected|通常の economy は全品がそろうまで待つが、今回は例外で two shipments に分けて送る。
+What does “balance” mean here?|Remaining copies/Account credit/Equal weight/Delivery fee|12冊のうち在庫は8冊。出版社が供給する balance は未入荷の4冊を指す。
+Why might Mr. Ortiz call before 3 p.m.?|To arrange pickup/To change the title/To request a refund/To join the circle|最終文の collect ... in person は自分で受け取ること。集荷前に連絡する必要がある。
+
+Workshop notice • Field Studio
+Our Saturday product photography class is designed for small retailers who manage their own online catalogs. Participants will spend the morning arranging lights and the afternoon editing images on our computers. Bring one item from your store, small enough to fit inside a 40-centimeter cube. Cameras are provided, although you may use your own. The $90 fee includes a printed guide. Members of the Downtown Merchants Association pay $15 less if they enter their membership number when registering. Discounts cannot be applied at the door.
+Who is the class intended for?|Shop owners/Professional models/Computer engineers/Interior designers|small retailers は小売店の経営者など。自店の商品をオンラインに掲載する人が対象。
+What must participants bring?|A product/A camera/A computer/A guide|Bring one item が必須。カメラの持参は may で任意、パソコンと冊子は主催者が用意する。
+How much does a qualifying member pay online?|$75/$15/$90/$105|登録時に会員番号を入力すると通常料金90ドルから15ドル引き。当日の申告では適用されない。
+
+Chat log • Harbor Catering
+9:10 Mina — The museum has increased its lunch order from 60 to 75. Can we accommodate them? 9:14 Jules — We have enough food, but our large van is at the repair shop. The smaller one holds only 50 boxed meals. 9:17 Mina — Could you make two trips? 9:20 Jules — Traffic near the museum gets heavy after eleven. I'd rather ask Leo to take the extra boxes in his car. 9:24 Mina — Good idea. I'll cover his counter shift. Please have everything packed by ten thirty.
+What has the museum requested?|Additional meals/An earlier delivery/A different menu/A smaller vehicle|最初の発言で60食から75食に増やしている。時間変更の依頼はない。
+How many boxes would Leo need to carry if the small van is full?|25/15/50/75|変更後の75食から小型車の容量50食を引く。15は当初からの増加分にすぎない。
+What will Mina do?|Work at the counter/Drive to the museum/Repair the van/Make two trips|cover his shift はレオの勤務を代わること。2往復は提案されたが渋滞で別案になった。
+
+Travel advisory • Bay Rail
+Track maintenance will affect trains between Glen and Porton on June 8 and 9. Express trains will run directly from Glen to Porton without stopping at Brookfield. Passengers bound for Brookfield should leave the train at Glen and board a replacement bus outside the library opposite the station. Rail tickets will be honored on the bus. Please allow an extra 25 minutes for the transfer. On Sunday evening only, the final bus will depart from the market square because the library road will be closed for a parade.
+Which station will express trains skip?|Brookfield/Glen/Porton/Market Square|without stopping at が「通過する」の言い換え。Glen と Porton は運行区間の両端。
+What is suggested about the bus fare for rail ticket holders?|It is covered by their tickets/It doubles on Sunday/It must be paid online/It varies by distance|tickets will be honored は切符が有効として扱われること。代行バスの別料金は不要。
+Where will the last bus on Sunday leave from?|The market square/The library/The station platform/The port|最終文の only に注意。通常の図書館前から、パレードに伴い広場へ変更される。
+
+Job posting • Pine Analytics
+We are seeking a coordinator for a six-month survey of commuter habits. The successful applicant will schedule interviews and check transcripts for accuracy. Previous research experience is welcome but not essential. Fluency in both English and Korean is required, as half of the interviews will be conducted in Korean. Most tasks can be completed remotely, except for a weekly planning meeting at our Seoul office. Submit a résumé and a short writing sample by March 4. References will be requested only from candidates invited to interview.
+Which qualification is mandatory?|Bilingual fluency/Research experience/A graduate degree/A driver's license|required と明記されたのは2言語の運用能力。経験は welcome but not essential で必須ではない。
+How often must the coordinator visit the office for planning?|Once a week/Every day/Once a month/Twice a year|remotely の例外が weekly planning meeting。定例会のため週1回出社する。
+What can applicants omit initially?|References/A résumé/A writing sample/All written materials|推薦者情報を求めるのは面接に招かれた人だけ。初回は履歴書と文章見本を送る。
+
+Service reply • Aspen Fitness
+Dear Ms. Ford, I have reviewed your request to suspend your membership during your assignment abroad. Our standard freeze lasts up to two months, but members traveling for work may request up to four by providing a letter from their employer. Your flight itinerary confirms the dates but does not indicate the purpose of your trip. Please upload the letter by August 25 to avoid a September charge. Your locker rental is billed separately and will continue unless you return the key before leaving.
+What is Ms. Ford planning to do?|Work overseas/Change gyms/Cancel a flight/Rent a new locker|assignment abroad は海外赴任。退会ではなく赴任中の会員資格の一時停止を希望している。
+Why is the itinerary insufficient?|It does not establish a business purpose/It lacks dates/It lists the wrong city/It has expired|航空日程表で日付は分かるが渡航目的を確認できない。特例には勤務先の手紙が必要。
+How can she stop locker fees?|Return the key/Upload the itinerary/Extend the freeze/Pay in August|ロッカーは別請求。unless you return the key は「鍵を返さない限り」課金が続く条件。
+
+News brief • Linden Market
+When Linden Market opened its rooftop garden last spring, the owners expected to grow herbs for the café downstairs. Within months, the garden was producing more basil than the kitchen could use. Rather than sell the surplus, the market began inviting local residents to harvest it on Wednesday afternoons. The sessions have become so popular that advance booking is now necessary. Next season, a neighboring school will provide volunteers in exchange for space to grow vegetables for its science classes. The café will continue to receive the first share of each harvest.
+What was the garden originally intended to supply?|A café/A school/A florist/A food bank|第一文の expected が当初の目的を示す。学校の参加は来季からの計画。
+Why were residents invited?|Production exceeded kitchen needs/Owners wanted rental income/The café closed/Classes were canceled|more basil than ... could use が原因。surplus は使い切れない余剰分を指す。
+What will the school receive?|Growing space/Free lunches/Sales revenue/Priority café seating|in exchange for は交換条件。学校は人手を提供し、理科の授業用に栽培場所を得る。
+
+Policy update • Archer Design
+Starting April 1, employees buying office supplies for home use must order through our purchasing portal. The finance team will reimburse purchases made elsewhere only if the item is marked unavailable on the portal. In that case, attach a screenshot showing the item's status as well as an itemized receipt. A supervisor's signature is still required for any single item costing more than $100. The limit applies to individual products, not to the total value of the order. Claims must reach Finance within 30 days of purchase.
+When is an outside purchase eligible?|When the portal lists the item as unavailable/When another store is cheaper/When a colleague recommends it/When it costs under $30|only if が必要条件を示す。安さや金額ではなく、指定サイトで入手できないことが条件。
+What must accompany an outside receipt?|A screenshot/A shipping label/A bank statement/A catalog|as well as は「〜に加えて」。明細付き領収書に加え在庫状況の画面が必要。
+Which purchase requires a signature?|One $110 chair/Two $70 lamps/Three $40 trays/One $100 desk|単品で100ドルを超える場合だけ。合計が高くても不可で、ちょうど100ドルは超えていない。
+
+Event email • Summit Hall
+Dear Exhibitors, Your conference badge grants access to the exhibition floor from 7 a.m., two hours before visitors are admitted. Booth furniture will already be in place. If you ordered a monitor, please collect it from the technical desk by presenting your confirmation email. Unclaimed monitors will be offered to exhibitors on the waiting list at 8:30. We have moved the networking breakfast from the terrace to Room B in anticipation of high winds. Coffee will also be available on the exhibition floor throughout the morning.
+When can visitors enter the exhibition floor?|9 a.m./7 a.m./8 a.m./8:30 a.m.|出展者の7時は来場者入場の2時間前。8時半はモニターの引き取り期限。
+What should exhibitors show to collect a monitor?|A confirmation email/A breakfast ticket/A furniture invoice/A business card|by presenting は受け取りの方法。会場への入場証と機材の予約確認メールを区別する。
+Why was breakfast relocated?|Wind is forecast/The terrace is under repair/Attendance increased/Room B has monitors|in anticipation of は「〜を見越して」。強風の予報を受けて屋内へ移した。`.split('\n\n'))
+
+;
+passages.push(...`Internal newsletter • Elm Motors
+Our apprentice program used to rotate trainees through four departments in equal six-week blocks. Feedback showed that trainees often moved on just as they became productive. Beginning this autumn, everyone will spend four weeks in each department and then return to one for eight weeks of specialized training. Preferences will be collected after the third rotation, although placement will depend on mentor availability. The overall length of the program and the monthly stipend will remain unchanged.
+What prompted the revision?|Trainee feedback/Lower stipends/Factory closures/New legislation|Feedback 以下に、仕事に慣れた頃に異動するという問題が示されている。
+How long is the revised program?|24 weeks/16 weeks/20 weeks/32 weeks|4部門を各4週で16週、専門研修8週を足す。旧制度の6週×4とも一致。
+What may prevent a preferred placement?|A lack of mentors/An early application/Travel costs/A written exam|although 以下が制約。希望は聞くが指導者の空き状況が配属を左右する。
+
+Hotel message • Sandpoint Inn
+Dear Dr. Chen, Your reservation for November 12 includes a complimentary shuttle from the airport. Our driver normally waits outside Terminal 1. Since your aircraft is due to land after the pedestrian bridge closes, please remain at Terminal 2 and call the front desk after collecting your luggage. We will direct the driver there. For your return journey, seats must be booked at reception at least twelve hours before departure. The first shuttle leaves the hotel at 5 a.m.
+What is included in the reservation?|Airport pickup/Breakfast/A city tour/Luggage storage|complimentary は無料の意味。空港からの送迎が宿泊予約に含まれる。
+Why should Dr. Chen stay at Terminal 2?|The bridge will be closed/The flight is canceled/The driver cannot park/Reception is moving|到着予定時刻には連絡橋が閉鎖済み。通常の第1ターミナルへ移動せず電話する。
+What is the latest booking time for the first return shuttle?|5 p.m. the day before/5 a.m. the same day/Midnight/Noon the same day|午前5時発の12時間前を逆算すると前日の午後5時。往路とは予約条件が違う。
+
+Advertisement • Copy Corner
+Need annual reports in a hurry? Our same-day service covers orders of up to 200 black-and-white booklets submitted online before 10 a.m. Color covers add one business day, even if the interior pages are monochrome. Customers who supply print-ready files receive a 10 percent discount on printing, excluding binding and delivery. To ensure the pages appear in the correct order, upload a single PDF with blank pages included. A digital proof will be sent for approval before production begins.
+Which order qualifies for same-day service?|150 monochrome copies uploaded at 9 a.m./300 copies uploaded at dawn/50 color copies at 8 a.m./80 copies submitted at noon|200部以内・白黒・10時前の条件をすべて満たす必要がある。表紙だけカラーでも翌営業日になる。
+Which charge can be discounted?|Printing/Binding/Delivery/All charges|excluding は割引対象からの除外。印刷可能な完成データを渡すと印刷費だけが10％引き。
+What happens before printing?|The customer reviews a proof/Blanks are removed/A courier arrives/Files are split|proof は印刷前の校正見本。for approval から顧客の確認を経て製作すると分かる。
+
+Project chat • Cedar Software
+Ali — The client demo is tomorrow, and the dashboard still shows last year's figures. Bea — The import worked. The dashboard keeps a local copy for 24 hours to reduce server traffic. Ali — Can we shorten that interval? Bea — We could, but that would slow things down for everyone. I'll clear the local copy on the presentation laptop tonight instead. Ali — Thanks. I'll ask Sam to verify the totals against the spreadsheet before the client arrives.
+Why are old figures visible?|A stored copy is being displayed/The import failed/The client sent old data/The server is offline|import worked とあるので取込失敗ではない。24時間保持される local copy が原因。
+What does Bea want to avoid?|Reducing system performance/Using a laptop/Checking the figures/Postponing an import|slow things down for everyone は利用者全体の速度低下。更新間隔の短縮を避けた理由。
+What is Sam expected to do?|Compare two sets of figures/Meet the client at the airport/Delete a copy/Prepare a contract|verify ... against は照合して確かめること。集計値を表計算シートと突き合わせる。
+
+Library bulletin • West End
+The reading room will reopen on Monday with adjustable desks and twice as many power outlets. While the new carpet settles, wheeled bags must be left in the lockers downstairs. This restriction will be reviewed in two weeks. Readers may reserve desks for up to three hours each day. Reservations lapse if readers fail to scan their cards at the entrance within fifteen minutes of the starting time. Half of the desks will remain available to people without reservations.
+What has doubled?|The number of outlets/The floor area/The loan period/The number of desks|twice as many が直接修飾するのは power outlets（電源コンセント）。机は高さ調整式になった。
+Where should rolling suitcases be placed?|In downstairs lockers/Under desks/At the entrance/On the carpet|wheeled bags は車輪付きの荷物。新しいカーペットのため階下に預ける。
+What does “lapse” mean?|Expire/Begin/Transfer automatically/Cost extra|開始15分以内に認証しなかった場合の結果なので、予約が失効するという意味。
+
+Dispatch note • Orchard Foods
+Our refrigerated truck will leave the depot an hour earlier than usual on Tuesday to avoid a road closure. Stores on the first half of the route should arrange for someone to receive goods from 6 a.m. onward. Later deliveries should arrive at their usual times because of a scheduled inspection at the halfway point. If no employee can be present, contact Dispatch by noon Monday. We can hold your order at the depot, but we cannot leave fresh goods outside unattended.
+Why is the truck leaving early?|To avoid a closure/To pick up employees/To collect extra orders/To skip an inspection|第一文の to avoid が早発の目的。検査は予定どおり実施される。
+Which stores need earlier staffing?|Those near the start of the route/All stores/Only the final stop/Stores near headquarters|first half の店舗だけが朝6時から受領準備。中間の検査で後半は通常時刻に戻る。
+What can Dispatch offer if a store is empty?|Storage at the depot/An unattended drop-off/A cash refund/Free weekend delivery|hold は保管する意味。生鮮品なので店外への置き配は明確に不可。
+
+Grant announcement • River Arts
+Local theater groups may apply for grants of up to $4,000 to stage original works. At least one performance must be free to the public. Funding may cover venue hire and costumes, but advertising costs must be met by the group. Applications are due September 1. Shortlisted groups will present a ten-minute excerpt in October, and final decisions will be announced in November. Groups that received funding last year must wait until the next cycle before applying again.
+Which expense is eligible?|Costume rental/Newspaper ads/Online promotion/Poster printing|costumes は対象。残りはすべて団体が自己負担する advertising に当たる。
+What must finalists do in October?|Perform a short extract/Submit an initial form/Announce the winners/Repay a grant|shortlisted は最終候補。excerpt と extract はどちらも作品の抜粋を指す。
+Who is ineligible this cycle?|Last year's recipients/First-time applicants/Groups offering free shows/Local playwrights with theater groups|最終文の wait until the next cycle が根拠。前年に受給した団体は今回応募できない。
+
+Meeting minutes • Lake Clinic
+The committee reviewed complaints about long waits at the reception desk. Hiring another receptionist was ruled out because the morning rush lasts less than an hour. Instead, patients with scheduled appointments will receive a link to complete forms before arrival. Walk-in visitors will continue to use paper forms. Nora will draft the instructions by Friday, and Luis will test the link next Monday. The committee will compare average waiting times after a six-week trial before deciding whether to retain the system.
+Which option was rejected?|Adding a receptionist/Testing a link/Measuring delays/Sending instructions|ruled out は選択肢から除外したこと。混雑が1時間未満なので増員を見送った。
+Who will still use paper?|Patients without appointments/All morning patients/Committee members/Online applicants|walk-in は予約なしの来訪者。事前リンクを受け取る予約患者と区別する。
+How will success be assessed?|By comparing wait times/By counting employees/By checking printing costs/By polling Luis|試行6週間後に average waiting times を比較し、継続の判断材料とする。
+
+Product recall • Hearth Appliances
+A labeling error affects electric kettles bearing batch codes H41 through H46. The maximum fill line was printed too high on some units. Customers should stop using affected kettles and take them to any authorized dealer for a free replacement. No receipt is needed, but the code on the base must be legible. Owners who purchased directly from our website may instead request a prepaid shipping label. Other batches of the same model are unaffected.
+What is wrong with some kettles?|An inaccurate marking/A missing lid/A loose handle/A faulty cord|上限線が高すぎる印刷ミス。marking は本体に印刷された目印を言い換えている。
+What must a dealer be able to read?|The batch code/The receipt/The buyer's name/The shipping address|legible は判読できるという意味。底面の製造番号が必要でレシートは不要。
+Who has a mail-in option?|Direct website customers/All retail buyers/Only dealers/Owners of unaffected units|directly from our website の購入者だけが代替手段として送料支払い済みラベルを申請できる。
+
+Conference review • Metro Journal
+Last year's Urban Mobility Forum drew criticism for scheduling several popular talks simultaneously. This year the organizers ran a single series of presentations in the main auditorium and made recordings available within hours. Attendance rose only slightly, yet online viewing tripled. Organizers attribute the surge to subtitles in four languages, an addition funded by a regional tourism board. Next year they plan to keep the format but invite smaller cities to contribute case studies, as most examples this year came from capitals.
+What problem did the new format address?|Overlapping talks/High ticket prices/Poor sound/Limited seating|simultaneously は同時に。講演を一つの流れにまとめ、聴きたい講演の重複を解消した。
+What is credited with increasing online views?|Multilingual subtitles/Free travel/Larger rooms/Shorter talks|attribute A to B はAをBのおかげと考えること。3倍になったのは現地参加者ではなくオンライン視聴。
+What change is planned?|More examples from smaller cities/Fewer recordings/A return to parallel sessions/A new funding agency|最後の as 以下に首都の事例に偏ったという理由があり、次回は小都市からも募る。`.split('\n\n'))
+
+;
+passages.push(...`Quotation • Newton Furniture
+Quote 108 — Twelve oak desks at $240 each. Assembly is $20 per desk. Delivery is free for furniture purchases of $3,000 or more, otherwise $120 per order. Prices valid until July 31. // Reply — Please increase the quantity to thirteen so that we have a spare for visiting staff. Our maintenance crew will assemble all the desks. If the revised order qualifies for free delivery, please confirm it today. We need the desks before our training center opens in August.
+Why is another desk needed?|For visiting personnel/For the maintenance chief/For a showroom/For a new cashier|返信の so that 以下が追加理由。spare は来訪スタッフ用の予備。
+What is the revised total?|$3,120/$3,240/$2,880/$3,380|13×240＝3,120ドル。家具代が3,000以上なので送料無料で、組立も自社で行う。
+What is expected of Newton Furniture today?|Order confirmation/On-site assembly/Desk collection/Staff training|無料配送の条件を満たすため confirm it today が適用される。納品日が今日とは書かれていない。
+
+Booking terms • Crest Tours
+Tour A visits two vineyards and includes lunch. Tour B combines a vineyard visit with a guided walk through the old town. Both leave at nine and return at four. Transfers between tours are free until 48 hours before departure. Later changes cost $18 per person. // Email — My sister and I booked Tour A for tomorrow. We have just learned that our grandfather grew up in the old town and would like to explore it with a guide. Please switch both bookings and charge the fee to my card.
+Which feature appeals to the writer?|A guided town walk/A second vineyard/An included meal/A later start|祖父が育った街をガイドと巡りたいので、該当するのはBの徒歩ツアー。
+What will the change cost in total?|$36/$18/$48/$0|出発は明日で無料変更の48時間前を過ぎている。姉妹など2人分で18×2＝36ドル。
+What will remain the same?|The return time/The number of vineyards/The itinerary/The tour letter|Both ... return at four とあり、どちらも帰着は4時。訪問先の数と内容は変わる。
+
+Venue guide • Arc Center
+The Maple Room seats 40 and has a built-in projector. The Birch Room seats 70 but requires a rented projector. The Cedar Room seats 90 and includes audiovisual equipment, though it is unavailable on Fridays. // Request — We expect 55 delegates this Friday. Our keynote speaker will show a documentary. Please reserve the smallest room that can accommodate everyone and arrange any necessary equipment. We will bring our own refreshments, as the seminar ends before noon.
+Which room meets the request?|Birch/Maple/Cedar/None|55人にはMapleは狭く、Cedarは金曜利用不可。70人収容のBirchが適合する。
+What must be rented?|A projector/Extra chairs/A coffee machine/A stage|記録映画を上映するため映写機が必要。Birchには備え付けがなく別途手配する。
+What is indicated about the seminar?|It takes place in the morning/It lasts two days/It includes a catered lunch/It has 90 speakers|ends before noon から午前中の開催と判断できる。飲み物などは持参する。
+
+Membership chart • City Museum
+Individual members enjoy unlimited entry. Family members may also bring two children, while Patron members receive all family privileges plus invitations to private previews. All tiers include a ten percent shop discount except on books. // Message — I upgraded from Individual to Patron yesterday. My digital card still displays my former status, and the booking page will not let me reserve a place at Thursday's private viewing. Could you correct the record before registration closes tonight?
+Which benefit requires Patron status?|Preview invitations/Unlimited entry/A general shop discount/Admission for two children|plus 以降がPatron独自の特典。子ども2人の同伴はFamilyにも含まれる。
+What problem does the writer report?|An upgrade is not reflected/A ticket was lost/A viewing was canceled/A fee was doubled|former status は変更前の会員区分。カードに反映されず予約できない。
+Which purchase receives no discount?|An art book/A postcard/A mug/A poster|except on books が全区分に対する例外。上位会員でも書籍は対象外。
+
+Shift board • Coast Bakery
+Friday shifts — Ana, mixing 5–9. Ken, ovens 6–10. Mia, packing 8–12. Only employees certified in oven operation may cover Ken's shift. // Team chat — Ken: My train has been canceled. I can get there at eight. Ana: My certificate expired last week. Mia: Mine is current, and I live nearby. I can start at six if someone handles the first hour of packing. Supervisor: Ken can pack from eight to nine while you finish the oven work, Mia. I'll take over the ovens at nine.
+Why will Ken be late?|A transportation problem/An expired certificate/A medical appointment/A revised recipe|列車運休と到着見込み8時を述べている。資格が失効したのはAna。
+Who will operate the ovens at 7 a.m.?|Mia/Ken/Ana/The supervisor|Miaは有効な資格を持ち6時開始が可能。監督者が引き継ぐのは9時。
+What will Ken do on arrival?|Pack goods/Mix dough/Train Ana/Inspect ovens|最後の指示で8〜9時の包装を担当。元の勤務表ではなく変更後の役割を読む。
+
+Expense guide • Atlas Media
+Meals on overnight trips are reimbursed up to $55 per day. Meals supplied by a conference must be deducted at fixed rates of $10 for breakfast, $15 for lunch, and $30 for dinner, even if an employee chooses to eat elsewhere. // Claim note — On Tuesday, the second day of my trip, the organizer provided lunch. I met a client at another restaurant instead. My receipts for all three meals total $61. I have attached the conference program as requested.
+What determines the deduction?|Meals offered by the organizer/Actual restaurant prices/Trip distance/The client's position|supplied と even if に注目。実際に利用しなくても主催者提供分を定額で差し引く。
+What is Tuesday's reimbursement limit?|$40/$46/$55/$61|上限55ドルから提供昼食15ドルを引く。領収書合計61ドルが計算の起点ではない。
+What did the traveler submit with the claim?|An event program/A client contract/A train schedule/A hotel review|attached は添付したという意味。conference program は提供食の確認に使える資料。
+
+Delivery record • Stone Textiles
+Order 532 — Linen, 30 meters. Cotton, 45 meters. Silk, 12 meters. All fabrics must be supplied in continuous lengths for stage curtains. // Receiving report — The cotton and silk matched the specifications. The linen totaled the correct amount but arrived in two equal rolls. Our designer says a seam would be visible under the stage lights. Please arrange an exchange before rehearsals begin on the 22nd and let us know when the driver can collect the unsuitable material.
+Why is an exchange requested?|A fabric was split/A color was incorrect/A roll was missing/A price increased|continuous lengths は途中で切れない一続きの生地。総量は合っているが麻が2本に分かれていた。
+How long was each linen roll?|15 meters/30 meters/45 meters/6 meters|麻は30メートルで equal rolls が2本。絹の12メートルと取り違えない。
+What information is requested?|A pickup time/A lighting plan/A rehearsal address/A designer's name|let us know when ... collect は不適合品をいつ回収できるか知らせてほしいという依頼。
+
+Class schedule • Bridge Languages
+Business Writing meets on Tuesdays from 6 to 8 p.m. Negotiation Skills meets on Thursdays at the same time. Both courses run for eight weeks. Students may transfer before the second class if space permits. // Email — After attending Tuesday's opening session, I realized that preparing reports is already a large part of my job. I would benefit more from practicing discussions with suppliers. My manager has approved the change, but I cannot attend this Thursday. Could I watch the recording of the first session?
+Which course did the writer attend?|Business Writing/Negotiation Skills/Report Design/Public Speaking|Tuesday's opening session を時間割と照合。火曜日は文章作成講座。
+Why does the writer want a transfer?|To develop supplier discussion skills/To shorten the course/To avoid evening classes/To satisfy a manager's demand|仕入先との話し合いを練習したいという記述が交渉講座の目的と合う。
+What condition still matters for a transfer?|Seat availability/An extra eight weeks/Employment history/A written exam|if space permits は「空きがあれば」。上司の了承だけで移籍が保証されるわけではない。
+
+Rental listing • Oak Plaza
+Suite 4 has 80 square meters of floor space and faces the courtyard. Suite 7 has 95 square meters and overlooks the avenue. Both include utilities. Tenants signing a two-year lease receive one month rent-free. Parking is billed separately. // Inquiry — Our design team needs at least 90 square meters. Street noise is a concern, so could we tour the suitable unit during rush hour? We intend to stay for 24 months and would need two parking spaces.
+Which suite meets the size requirement?|Suite 7/Suite 4/Both suites/Neither suite|最低90平方メートルなので95の7号室だけが候補。中庭側の4号室は80。
+Why request a rush-hour visit?|To assess noise/To meet commuters/To count desks/To review utility bills|通りに面した物件なので混雑時間帯の交通音を現地で確認する狙い。
+What benefit would the proposed lease provide?|One free month/Free parking/A larger courtyard/Two free months|24か月は2年で特典の条件を満たす。駐車場は別請求と明記されている。
+
+Order policy • Bluebird Gifts
+Personalized orders enter production at noon on the business day after payment. Spelling corrections are free before production begins. After that point, a new setup fee applies. Changes to the quantity are accepted only before payment. // Message sent Tuesday at 9 a.m. — I paid yesterday afternoon for 30 engraved pens. Our director's surname should read Greene, with a final e. Could you fix it and add five more pens? Our awards dinner is next week. Monday through Friday are regular business days this week.
+When does production start?|Tuesday at noon/Monday at noon/Tuesday at 9 a.m./Wednesday at noon|月曜午後の支払いの翌営業日は火曜。開始時刻はメール送信時刻ではなく正午。
+Which request can still be honored free of charge?|Correcting the surname/Increasing the quantity/Changing the dinner date/Adding a logo|火曜9時は生産前なので末尾のeの訂正は無料。数量変更の締切は支払い前。
+How many pens are in the paid order?|30/35/5/25|決済済みは30本。追加希望の5本は同じ注文に反映できない。`.split('\n\n'))
+
+;
+passages.push(...`Business profile • Moss Packaging
+For years, Moss Packaging sold reusable crates outright to vegetable growers. Many smaller farms liked the product but could not justify buying enough crates for the brief harvest season. Last year Moss introduced a rental plan that includes collection and cleaning. Although revenue per crate initially fell, each crate now circulates among farms harvesting at different times. The company broke even on the service in March, three months ahead of schedule. Its next priority is to build a washing facility closer to its northern customers to cut transport costs.
+Why did small farms hesitate to buy crates?|They needed them only briefly/They lacked vegetables/The crates were too small/Cleaning was prohibited|brief harvest season の短期間しか使わないため、大量購入に見合う利点を感じなかった。
+When was the service expected to break even?|June/March/December/January|break even は収支が均衡すること。3月が予定より3か月早いので当初は6月。
+Why build a northern facility?|To reduce hauling expenses/To increase crate size/To grow produce/To sell farmland|顧客の近くで洗浄すれば輸送距離が縮まる。hauling expenses は transport costs の言い換え。
+
+Research summary • Vista Hotels
+In a trial involving six hotels, guests could decline daily housekeeping in return for dining credits. Four properties recorded lower laundry costs, while the two airport locations saw little change. Managers at those locations noted that most guests stayed just one night and therefore had no daily service to decline. Across all six properties, restaurant spending rose, even after the credits were deducted. Vista will extend the offer to its coastal resorts but will exclude hotels where the average stay is under two nights.
+What did participating guests receive?|Dining credits/Free flights/Extra towels/Room upgrades|in return for は交換条件。毎日の清掃を辞退する代わりに食事に使える特典を得た。
+Why did airport properties see little change?|Most visits were short/Laundry was outsourced/Guests disliked dining/The rooms were smaller|1泊では滞在中の定期清掃を断る機会がない。空港店で洗濯費が減らなかった理由。
+What improved across every location?|Restaurant spending/Length of stay/Laundry savings/Room occupancy|Across all six と書かれたのは飲食支出。特典分を引いても増えており、洗濯費は4施設だけで改善。
+
+Supplier letter • Fern Coffee
+We understand that the new minimum order of 20 kilograms presents a challenge for independent cafés. The requirement applies to each delivery address, not to each invoice. Businesses sharing a building may combine orders while receiving separate bills, provided one person signs for the entire shipment. Our drivers cannot distribute bags among floors. For the first month of the new policy, we will waive the minimum for customers who have already signed a standing order agreement. This exception ends on May 31.
+What is the minimum based on?|Delivery destination/Invoice number/Number of floors/Payment method|最小発注量の単位は住所。同じ建物なら別請求でもまとめられる。
+What must businesses combining orders arrange?|A single recipient/A joint bank account/Separate drivers/One shared invoice|provided は「〜という条件で」。全量の受領署名を1人が行う必要がある。
+What does “waive” mean here?|Temporarily set aside/Double/Collect in advance/Publish|既存の定期契約者に対する期限付きの例外。最低量の適用を一時免除する意味。
+
+Invitation • Horizon Council
+The council invites residents to comment on three proposals for the former railway depot. Drawings will be displayed at city hall for two weeks from January 10. To reach commuters unable to visit during office hours, planners will also host an evening session at the station on January 16. Written comments carry the same weight as remarks made in person. Please identify your preferred proposal by its letter code, since two designs were submitted by the same architectural firm. The council will publish a summary before voting in February.
+What is the council seeking?|Opinions on redevelopment/Railway employees/Construction bids/Station donations|comment on three proposals から、旧車両基地の活用案への意見募集だと分かる。
+Why hold an evening session?|To accommodate daytime workers/To replace the exhibition/To announce results/To recruit designers|勤務時間に市庁舎へ行けない通勤者も参加できるようにするため。
+Why use letter codes?|One firm submitted multiple designs/The proposals are anonymous/The site lacks an address/The vote is secret|since 以下が理由。同一事務所の2案があり、会社名ではどちらか特定できない。
+
+Annual report • Peak Bicycles
+Unit sales fell from 10,000 to 9,000 last year, yet sales revenue increased by eight percent. The apparent contradiction reflects a shift toward premium touring bicycles. These models cost more to produce, and rising aluminum prices further narrowed margins. As a result, operating profit remained flat. Management has negotiated a fixed-price supply agreement for the coming year. It has also postponed plans for a second showroom until it can determine whether demand for touring bicycles will persist beyond the summer.
+What explains the revenue increase?|A shift to higher-priced models/A rise in unit sales/A new showroom/Lower metal costs|販売台数は減ったが高価格帯の比率が上がった。1台あたりの売上増で全体の増収を説明できる。
+What happened to operating profit?|It stayed level/It rose eight percent/It fell ten percent/It doubled|remained flat は横ばい。8％増は売上高で、コスト増により利益は伸びなかった。
+What is management waiting to assess?|Whether demand will last/Whether aluminum exists/Whether a contract was signed/Whether sales fell last year|until 以下が延期の条件。夏以降も需要が続くかを見極めてから出店を判断する。
+
+Staff training • Beacon Support
+Recordings of customer calls are normally deleted after thirty days. With the caller's permission, selected calls may be retained for training for up to six months. Before a recording is shared, the quality team removes names and account details. Supervisors should send suggested examples to the team by reference number only. Please do not download audio files or attach them to email. If a caller withdraws permission, the recording must be removed from the training library immediately, regardless of when it was added.
+What allows extended retention?|Caller consent/A supervisor's promotion/A high rating/A written complaint|通常30日を超える研修用の保管には caller's permission が必要。最長は6か月。
+How should supervisors recommend calls?|Send reference numbers/Forward audio files/Share customer names/Print account details|by reference number only が手順。音声を添付せず識別番号で指定する。
+When must a recording be removed after consent is withdrawn?|Immediately/After thirty days/After six months/At the next workshop|regardless of は登録時期に関係なくという意味。同意撤回時は通常期限を待たない。
+
+Service announcement • Meadow Pool
+Starting next week, two lanes will be reserved for swimming lessons between 4 and 6 p.m. on weekdays. The remaining four lanes will stay open to the public. On Wednesdays, however, the local team will use two of those four lanes from 5 p.m. until closing. Members seeking quieter conditions may use the neighboring Hill Pool at no extra charge during lesson hours by showing their Meadow membership cards. This arrangement will run for eight weeks while Hill's outdoor pool is being refurbished and its indoor pool remains open.
+How many lanes are available to the public Wednesday at 5:30 p.m.?|Two/Four/Six/None|6本からレッスン用2本を引き、さらに水曜17時以降はチーム用2本を引く。
+What provides free access to Hill during lessons?|A Meadow membership card/A lesson receipt/A team uniform/A guest pass|by showing が利用方法。無料の相互利用はレッスン時間帯に限られる。
+Which facility is undergoing work?|Hill's outdoor pool/Hill's indoor pool/Meadow's entrance/Meadow's changing room|refurbished は改修されること。Hillの屋内プールは引き続き営業している。
+
+Author interview • Trade Monthly
+Interviewer: Your guide to running a food truck contains no recipes. Was that intentional? Author: Yes. During my first year, I could cook well but had no idea how to estimate demand or choose a profitable parking spot. I wrote the book I needed then. Interviewer: Why release a digital supplement? Author: Local permit fees change too often for print. Readers can enter the code inside the back cover to access updated tables. The supplement also includes a spreadsheet developed by my former accountant to forecast weekly ingredient purchases.
+What is the guide mainly about?|Managing a mobile business/Preparing dishes/Repairing trucks/Designing book covers|作者が困ったのは需要予測と営業場所の選択。レシピを省き移動販売の経営に焦点を当てた。
+Why are fee tables online?|They require frequent revision/Printing is prohibited/Readers requested videos/They contain recipes|too often for print は変更頻度が高すぎて印刷物に向かないという意味。
+Who developed the planning spreadsheet?|A former accountant/The interviewer/A permit officer/A truck mechanic|developed by 以下が作成者。用途は週ごとの材料購入量を見積もること。
+
+Customer survey • Loop Transit
+Riders who completed last month's survey ranked reliability above frequency. Many said they would accept a longer scheduled journey if buses arrived when promised. In response, Loop will add five minutes to published travel times on routes that cross the river. This adjustment reflects typical bridge congestion and does not involve a change in driving speed. Departure times at the first stop will stay the same. Passengers making connections at Central Square should consult the revised timetable before purchasing onward tickets.
+What matters most to surveyed riders?|Predictable arrival times/More departures/Cheaper tickets/Faster vehicles|rank A above B はAをより重視すること。運行本数より時刻の確かさが優先された。
+What will change?|Published journey durations/Driving speeds/Initial departure times/Bridge tolls|予定所要時間を5分延ばして実際の渋滞を反映する。走行速度や始発時刻は据え置き。
+Who should check the new schedule especially carefully?|Passengers changing services/Bridge maintenance crews/Ticket printers/Drivers buying fuel|making connections は乗り継ぐこと。到着予定変更が次の便の選択に影響する。
+
+Editorial note • Garden Weekly
+Our April issue incorrectly stated that entries for the balcony garden competition would be judged solely on appearance. In fact, half the score is based on water conservation, with the remainder divided equally between visual appeal and creative use of space. Since some readers submitted entries before this correction appeared, all entrants may replace their photographs and descriptions once without charge. The submission deadline has been extended by a week to May 21. Winners will still be announced in the June issue.
+What was inaccurate in April?|The judging criteria/The prize amount/The winners' names/The magazine price|solely on appearance と誤記したが、実際は節水など複数の審査基準がある。
+What share is assigned to creative use of space?|25 percent/50 percent/75 percent/10 percent|節水が50％で残り50％を見た目と空間活用で等分するため25％。
+What was the original deadline?|May 14/May 21/May 28/June 1|延長後の5月21日から1週間戻す。結果発表の6月号は変更されていない。`.split('\n\n'))
+
+;
+passages.push(...`Expo desk • Bright Energy
+Invitation — Speakers receive a hotel room for the night before their talk. Extra nights cost $140 each. Please book through our office by June 3. // Program — June 18: Solar Finance, Ravi Shah. June 19: Energy Storage, Elena Ruiz. June 20: Community Planning, Joel Lee. // Email — This is Elena. I plan to attend Ravi's morning talk as well as my own session. Please book me in from June 17, checking out on June 20. My employer will pay for any nights the expo does not cover. Could you issue a separate invoice for those?
+Which night is complimentary for Elena?|June 18/June 17/June 19/June 20|Elenaの講演は19日。招待条件は自分の登壇日の前夜なので18日宿泊分だけが無料。
+Why will Elena arrive early?|To hear a presentation/To lead a finance workshop/To inspect rooms/To meet her employer|Raviの18日朝の講演を聞くため17日に到着する。本人の専門は蓄電。
+How much should the separate invoice show?|$280/$140/$420/$560|17日から20日チェックアウトで3泊。うち1泊無料、勤務先の負担は2泊×140ドル。
+
+Print project • Green Trails
+Production calendar — Final artwork due Monday. Proof approval due Wednesday at noon. Delivery scheduled for Friday. Approvals received after noon move delivery to the next business day after Friday. // Wednesday, 11:40 a.m. — The proof shows our old trail map on page six. I've attached the current map. Please replace it and send a revised proof. — Jo // Wednesday, 1:15 p.m. — The new map looks right. You may proceed. Our visitor center is closed on weekends, so please confirm the new delivery day. — Jo
+What prompted Jo's first message?|Outdated artwork/A missing invoice/A damaged shipment/A new trail closure|old trail map が修正理由。原稿自体が届かなかったわけではない。
+When did Jo approve the proof?|Wednesday afternoon/Wednesday morning/Monday morning/Friday evening|You may proceed が印刷許可。午前のメールは修正依頼で、承認は13時15分。
+Assuming a normal workweek, when is delivery now due?|Monday after the planned Friday/Wednesday of the same week/Thursday before the planned Friday/The original Friday|正午締切を過ぎたので金曜の次の営業日。通常の週なら土日を挟んで月曜。
+
+Volunteer roster • Harbor Run
+Instructions — Water station volunteers check in at Gate A at 6:30. Course guides meet at Gate B at seven. All volunteers must collect a vest before going to their posts. // Roster — Gate A: June, Karim. Gate B: Theo, Nina. // Update — Theo has agreed to exchange assignments with June because she cannot arrive before 6:50. Karim will distribute vests at his gate. Nina will do the same at hers. Anyone arriving by bicycle should use the racks behind Gate B, regardless of assignment.
+Where should June check in after the exchange?|Gate B/Gate A/The finish line/The water station|JuneはTheoの担当を引き継ぐ。6時50分以降に到着しても7時の集合に間に合うB門。
+Who will give Theo his vest?|Karim/Nina/June/A cyclist|交換後のTheoはA門担当。そこでベストを配布するのは変更のないKarim。
+What applies to every cyclist?|Use the racks behind Gate B/Report at seven/Work as a guide/Collect a vest from Nina|regardless of assignment は担当にかかわらず。駐輪場所と集合場所を分けて読む。
+
+Equipment hire • Frame Works
+Rates — Camera $60 per day. Tripod $15 per day. Lighting kit $40 per day. Rentals of three days or longer receive 20 percent off equipment fees. Delivery is a flat $25. // Order — One camera and one tripod for three days. Deliver to Studio Nine on Monday. // Amendment — Our photographer will bring her own tripod. Please substitute a lighting kit for the tripod and keep the other arrangements unchanged. We will return everything ourselves on Wednesday evening.
+Which item was removed?|The tripod/The camera/The lighting kit/The delivery service|substitute A for B はBをAに置き換える。自前で用意する三脚を外す。
+What is the revised daily rate before discounts?|$100/$75/$115/$55|残るカメラ60ドルと追加の照明40ドルの合計。配送料は日額に含めない。
+What is the final charge including delivery?|$265/$260/$325/$240|100×3日を20％引きで240ドル。割引対象外の配送25ドルを最後に加える。
+
+Hiring panel • Sunridge
+Interview policy — Each candidate meets one engineer and one sales representative. Anyone who previously supervised the candidate must withdraw from the panel. // Staff list — Engineers: Bo, Ella. Sales: Grace, Ian. Grace is away all morning. // Note — Our 10 a.m. candidate, Max, reported directly to Bo for two years at another firm. Please revise the original panel of Bo and Ian accordingly. The afternoon interviews are unaffected. Send the revised invitation to Max only after both panelists confirm.
+Why is Bo unable to interview Max?|He was Max's supervisor/He is away all morning/He works in sales/He declined the invitation|reported directly to Bo はBoの直属の部下だったという意味。過去の上司は規定で外れる。
+Who should join Ian?|Ella/Grace/Bo/Max|Ianは営業なので技術者が必要。Boを除くと技術者はEllaだけ。
+When should Max be notified?|After both interviewers confirm/Before the panel is selected/After all afternoon interviews/When Grace returns|only after が送付の前提を示す。2人の出席確認がそろうまで待つ。
+
+Retail promotion • Alpine Sports
+Coupon — Save $30 on footwear purchases of $150 or more before tax. Sale items count toward the threshold. Cannot be combined with loyalty rewards. // Basket — Hiking boots, reduced to $130. Running socks, $25. Shoe care spray, $15. // Store chat — Customer: Does this qualify? Agent: Only shoes and boots count. The sandals you viewed earlier are now $25. If you add those, you could use either the coupon or your $20 loyalty credit. Your credit will remain valid through December.
+Why does the original basket fail to qualify?|Only $130 is eligible/Sale items are excluded/Tax is too high/The coupon expired|買い物の合計は170ドルでも対象は靴だけ。セールのブーツ130ドルは含むが靴下とスプレーは除く。
+What would bring eligible spending above the threshold?|Adding sandals/Adding socks/Buying more spray/Using a loyalty credit|サンダルは対象。130＋25＝155ドルで150ドル以上の条件に届く。
+How much more does the coupon save than the credit?|$10/$20/$30/$50|併用できないため30ドル引きと20ドル引きの差を比較する。クレジットは後日使える。
+
+Archive request • Town Records
+Catalog — Collection A contains council minutes from 1920 to 1950. Collection B contains local newspapers from 1930 to 1980. Collection C contains photographs from 1940 onward. // Rules — Original newspapers may be consulted only on microfilm. Copies of photographs require written permission for publication. // Inquiry — I am writing about the 1936 opening of the civic theater. I want press reviews from that week and a picture taken on opening night for my article. I can visit on Tuesday and have reserved a microfilm reader.
+Which collection is most useful for reviews?|B/A/C/None|1936年を含む新聞資料はB。Aも年代は合うが議会議事録なので劇評には向かない。
+Why is the requested photograph unlikely to be found in C?|It predates the collection/Permission was refused/The theater is closed/The photo was published|開館は1936年、写真資料は1940年以降。掲載許可以前に収録年代が合わない。
+Why did the writer reserve a reader?|Newspaper access requires it/Photographs are stored on it/Minutes must be printed/Tuesday visits require it|新聞閲覧はマイクロフィルムに限られるという規則。reader はここでは閲覧機を指す。
+
+Office move • Delta Partners
+Floor plan — Level 2 houses Finance and Legal. Level 3 houses Marketing and Sales. Shared printers are beside the elevators on both levels. // Moving instructions — Attach a blue label to boxes for Level 2 and a yellow label to those for Level 3. Leave shared equipment for the technicians. // Message — I am transferring from Sales to Legal on moving day. Please make sure my files go straight to my new team. I still have yellow labels from yesterday. Can someone bring the correct ones? — Pia
+Where should Pia's files go?|Level 2/Level 3/The lobby/The old sales office|異動先Legalは2階。moving day から新部署なのでSalesの階には送らない。
+What does Pia need?|Blue labels/Yellow labels/A printer key/A new elevator|2階宛ては青。手元の黄色は3階用なので交換が必要。
+Who should handle the shared printers?|Technicians/Sales representatives/Pia/Legal advisers|フロア図でプリンターは共用と分かる。移転指示の shared equipment の担当者を選ぶ。
+
+Flight change • Meridian Travel
+Fare rules — Flex tickets permit one date change without a service fee. Travelers must pay any increase in fare. Standard tickets incur a $45 fee in addition to the difference. // Receipt — L. King, Flex, July 8, $310. No prior changes. // Agent reply — July 9 is sold out. The same flight on July 10 is $355, while the July 11 departure is $320. I understand you must arrive before the July 11 opening ceremony. Both flights arrive at 6 p.m. local time on the day of departure. The ceremony starts at noon.
+Which available departure meets the deadline?|July 10/July 11/July 9/Neither available flight|11日正午の式典に間に合うには10日夕方着が必要。9日は満席で11日便は式典後に到着。
+What additional amount is due for the suitable flight?|$45/$90/$10/$0|355−310＝45ドルの差額。Flexの初回変更で手数料は免除されるが運賃差額は残る。
+What would a Standard traveler pay on top of the fare difference?|A $45 fee/A $10 fee/A $310 fee/No fee|in addition to は「〜に加えて」。Standardなら差額とは別に45ドルの手数料が必要。
+
+Pilot review • Juniper Foods
+Target — Expand reusable containers to every branch if at least 80 percent are returned within ten days and monthly packaging costs fall by at least 12 percent. // Results — Of 500 containers issued, 390 were returned within ten days. Another 50 came back during the following week. Packaging costs fell from $2,000 to $1,700. // Director's email — The savings are encouraging, but I recommend a second trial before a wider rollout. This time, send a reminder on day seven instead of day twelve. Keep the deposit unchanged so we can isolate the effect of the reminder.
+What was the timely return rate?|78 percent/88 percent/80 percent/50 percent|10日以内の390個を500個で割ると78％。翌週分を足した88％では期限条件を満たさない。
+Which target was achieved?|Cost reduction only/Timely returns only/Both targets/Neither target|費用削減率は300÷2,000＝15％で12％以上。期限内返却は78％で80％未満。
+Why will the deposit remain the same?|To measure the effect of earlier reminders/To increase packaging costs/To shorten the return period/To end the trial immediately|isolate the effect は影響を切り分けること。保証金を固定し通知タイミングだけを変えて検証する。`.split('\n\n'))
+
+;
+const groups=[[],[]], questions=[]
+let seed=1329
+function add(group,row){
+ const [prompt,choices,why]=row.split('|')
+ const opts=choices.split(choices.includes('/')?'/':' ')
+ if(!prompt||!why||opts.length!==4||new Set(opts).size!==4)throw Error(row)
+ const correct=opts[0]
+ for(let i=3;i;i--){
+  seed=seed*16807%2147483647
+  const j=seed%(i+1)
+  ;[opts[i],opts[j]]=[opts[j],opts[i]]
+ }
+ const q={id:questions.length,prompt,opts,correct,why,group,sub:group.items.length}
+ group.items.push(q)
+ questions.push(q)
+}
+let topic,tip
+for(const line of grammar.split('\n')){
+ if(line.startsWith('#')){[topic,tip]=line.slice(1).split('|');continue}
+ const group={mode:0,num:groups[0].length,topic,tip,items:[]}
+ groups[0].push(group)
+ add(group,line)
+}
+for(const passage of passages){
+ const [topic,body,...rows]=passage.split('\n')
+ const group={mode:1,num:groups[1].length,topic,body,items:[]}
+ groups[1].push(group)
+ for(const row of rows)add(group,row)
+}
+
+;const el=id=>document.getElementById(id)
+const key='toeic800lab-v1'
+let state={answers:{},pos:[0,100],mode:0},saved=true
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{saved=false}
+let mode=state.mode,q=questions[state.pos[mode]],retry=false,queue=[]
+const answer=x=>state.answers[x.id]
+const status=x=>!answer(x)?'':answer(x)===x.correct?'good':'bad'
+const misses=()=>questions.filter(x=>status(x)==='bad')
+const letters='ABCD'
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{saved=false}
+}
+function go(id,review=false,again=false){
+ q=questions[id]
+ retry=again
+ mode=review?2:q.group.mode
+ if(!review){state.mode=mode;state.pos[mode]=id}
+ save()
+ render()
+ window.scrollTo(0,0)
+}
+function tab(n){
+ if(n===2){
+  queue=misses()
+  if(!queue.length){mode=2;render();return}
+  go(queue[0].id,true,true)
+ }else go(state.pos[n])
+}
+function choose(i){
+ if(!retry&&answer(q))return
+ state.answers[q.id]=q.opts[i]
+ retry=false
+ save()
+ render()
+ el('feedback').scrollIntoView({block:'nearest'})
+}
+function step(d){
+ if(mode===2){
+  const i=queue.indexOf(q)+d
+  if(queue[i])go(queue[i].id,true,true)
+  else tab(2)
+  return
+ }
+ const next=questions[q.id+d]
+ if(next?.group.mode===mode)go(next.id)
+ else list()
+}
+function render(){
+ const done=questions.filter(answer).length,wrong=misses().length
+ el('score').innerHTML='<div><b>'+done+'</b> / 250 問</div><div>正答率　<b>'+(done?Math.round(100*(done-wrong)/done):'–')+'</b> %</div>'
+ el('bar').style.width=done/2.5+'%'
+ el('nav').innerHTML=['文法','長文読解','復習'].map((label,i)=>'<button class="'+(mode===i?'active':'')+'" onclick="tab('+i+')">'+label+'<span>'+(i===2?wrong+' 問':groups[i].filter(g=>g.items.every(answer)).length+' / '+groups[i].length+(i?' 大問':' 問'))+'</span></button>').join('')
+ el('note').textContent=(saved?'このブラウザに自動保存 ・ 正答率は最新の回答で集計':'保存できません。画面を閉じると記録が失われます。')+' ｜ 非公式オリジナル教材'
+ const box=el('quiz')
+ if(mode===2&&!wrong&&!queue.length){
+  box.className='panel single'
+  box.innerHTML='<h2>復習する問題はありません</h2><p>間違えた問題はここに集まります。正解すると復習から外れます。</p><button onclick="tab(state.mode)">学習に戻る</button>'
+  return
+ }
+ const g=q.group,a=retry?null:answer(q),ok=a===q.correct,review=mode===2
+ const first=review?queue.indexOf(q)===0:q===groups[mode][0].items[0]
+ const last=review?q===queue.at(-1):questions[q.id+1]?.group.mode!==mode
+ const title=(g.mode?'大問 ':'問題 ')+(g.num+1)+(g.mode?' / 50':' / 100')
+ box.className=g.mode?'dual':'single'
+ box.innerHTML=(g.mode?`<aside class="panel"><div class="row"><span class="tag">${title}</span><small>PART 7</small></div><h2 lang="en">${g.topic}</h2><article lang="en">${g.body.split(' // ').map(s=>'<p>'+s+'</p>').join('')}</article></aside>`:'')+
+ `<section class="panel">
+ <div class="row"><span class="tag">${g.mode?'設問 '+(q.sub+1)+' / 3':title}</span><small>${review?'復習 '+(queue.indexOf(q)+1)+' / '+queue.length:g.mode?'READING':'PART 5　'+g.topic}</small></div>
+ ${g.mode&&!review?'<div class="dots">'+g.items.map(x=>'<button class="'+status(x)+(x===q?' current':'')+'" onclick="go('+x.id+')">'+(x.sub+1)+(status(x)==='good'?' ✓':status(x)?' ×':'')+'</button>').join('')+'</div>':''}
+ <h2 lang="en">${q.prompt.replace('_','<span class="blank">'+(a?q.correct:'&nbsp;')+'</span>')}</h2>
+ <div class="opts">${q.opts.map((o,i)=>{
+ const c=!a?'':o===q.correct?'good':o===a?'bad':''
+ return `<button class="opt ${c}" onclick="choose(${i})" ${a?'disabled':''}><b>${letters[i]}</b><span lang="en">${o}</span><em>${c==='good'?'✓ 正解':c?'× 選択':''}</em></button>`
+ }).join('')}</div>
+ ${a?`<div role="status" id="feedback" class="result ${ok?'good':'bad'}"><b>${ok?'✓ 正解':'× 不正解'}　正答は ${letters[q.opts.indexOf(q.correct)]}. ${q.correct}</b>
+ <p>${q.why}</p>${g.tip?'<p>'+g.tip+'</p>':''}</div>`:''}
+ <div class="row bottom"><button onclick="step(-1)" ${first?'disabled':''}>← 前へ</button>
+ ${a?'<button onclick="go(q.id,mode===2,true)">解き直す</button>':''}
+ <button class="primary" onclick="step(1)">${last?(review?'復習結果':'問題一覧'):g.mode&&q.sub===2&&!review?'次の大問 →':'次へ →'}</button></div></section>`
+}
+function list(n=mode===2?q.group.mode:mode){
+ const dialog=el('picker')
+ dialog.innerHTML=`<div class="row"><b>問題一覧</b><button onclick="el('picker').close()">閉じる</button></div>
+ <nav class="dots"><button class="${n?'':'active'}" onclick="list(0)">文法 100問</button><button class="${n?'active':''}" onclick="list(1)">長文 50大問</button></nav>
+ <small>✓ 全問正解　× 誤答あり　• 途中</small><div class="grid">${groups[n].map(g=>{
+ const c=g.items.some(x=>status(x)==='bad')?'bad':g.items.every(answer)?'good':''
+ const target=g.items.find(x=>!answer(x))||g.items[0]
+ return '<button title="'+g.topic+'" class="'+c+(g===q.group?' current':'')+'" onclick="el(\'picker\').close();go('+target.id+')">'+(g.num+1)+(c==='good'?'✓':c?'×':g.items.some(answer)?'•':'')+'</button>'
+ }).join('')}</div><button onclick="resetAll()">記録をリセット</button>`
+ if(!dialog.open)dialog.showModal()
+}
+function resetAll(){
+ if(!confirm('全250問の回答と進捗を消去しますか？'))return
+ state={answers:{},pos:[0,100],mode:0}
+ el('picker').close()
+ go(0)
+}
+render()
+</script>
+</html>

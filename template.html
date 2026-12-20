@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEIC 800 Lab | 英語トレーニング</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#19344a;font:15px/1.65 "Segoe UI","Yu Gothic UI",sans-serif}header{background:white;border-bottom:1px solid #dfe7eb}
+main,header>div,footer{width:min(94%,1020px);margin:auto}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header>div{height:70px}strong{font-size:20px;letter-spacing:-.5px}strong span{color:#008474}button,select{cursor:pointer;background:white;color:inherit;font:inherit;font-weight:600;border:1px solid #d8e2e6;border-radius:10px;padding:9px 15px}button:hover:enabled,select:hover{border-color:#028877;background:#eefaf6}button:disabled{cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #f9b65d}
+.hero{margin:24px 0 16px;background:#113c49;color:white;border-radius:20px;position:relative;overflow:hidden;padding:24px 30px}.hero svg{position:absolute;right:0;bottom:0;height:100%}.stats{position:relative;max-width:55%}small,.muted,footer{color:#637889;font-size:13px}.stats small{color:#b2ded9;letter-spacing:1px}.stats b{font:700 30px/1.4 "Segoe UI",sans-serif}.track{background:#ffffff30;margin-top:12px;height:7px;border-radius:8px;overflow:hidden}.track i{display:block;height:100%;background:#66e4be}
+nav{margin-bottom:17px}nav button{flex:1;padding:12px 0}nav span{font-size:13px;margin-left:10px;font-weight:500}button.active,button.primary,button.primary:hover:enabled{background:#00796d;color:white;border-color:#00796d}.panel,dialog{border:1px solid #dfe7eb;border-radius:18px;background:white;padding:26px;box-shadow:0 6px 18px #14354606}.single{max-width:800px;margin:auto}.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.tag{color:#006d62;background:#e4f6f1;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:bold}h2{font-size:21px;line-height:1.55;margin:19px 0 22px;font-weight:600}article{font:17px/1.72 Georgia,serif}article p{border-top:1px dashed #cad6dc;padding-top:14px;margin:14px 0 0}
+.opts{display:grid;gap:10px}.opt{display:flex;gap:14px;text-align:left;align-items:center;font-size:17px;font-weight:500;padding:12px 15px}.opt b{font-size:13px;border-radius:50%;background:#edf2f5;min-width:29px;line-height:29px;text-align:center}.opt em{margin-left:auto;font:700 13px sans-serif;white-space:nowrap}.good{background:#e6f8ef;color:#006947;border-color:#40b383}.bad{background:#fff0ed;color:#ac3826;border-color:#e17d6b}.result{margin-top:18px;border-radius:12px;padding:16px}.result p{color:#19344a;margin:7px 0 0}.bottom{margin-top:20px}.primary{min-width:132px}.bottom button:disabled{opacity:.4}footer{text-align:center;padding:22px 0}dialog{width:min(94%,680px);color:inherit}dialog::backdrop{background:#10283780}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:7px;margin:15px 0}.grid button{padding:8px 0}.current{outline:2px solid #23455b}select{max-width:60%;padding:6px}.dots{display:flex;gap:6px;margin-top:14px}.dots button{flex:1;padding:5px}.blank{color:#008575;border-bottom:2px solid;display:inline-block;min-width:65px;text-align:center}
+@media(max-width:760px){.dual{display:block}.dual aside{margin-bottom:12px}.panel,dialog{padding:17px}.hero{padding:17px;margin-top:14px}.hero svg{right:-75px;opacity:.55}.stats{max-width:83%}.stats b{font-size:24px}nav{gap:6px}nav span{display:block;margin:0}nav button{padding:7px 0}header>div{height:58px}h2{font-size:19px}.opt{font-size:16px}button{padding:8px 11px}.bottom{gap:5px}.primary{min-width:100px}.result{padding:12px}article{font-size:16px}}
+</style>
+<header><div><strong><span>◢</span> TOEIC <span>800</span> Lab</strong><button onclick="list()">☷　問題一覧</button></div></header>
+<main>
+<section class="hero">
+<svg viewBox="0 0 460 160" aria-hidden="true">
+<circle cx="338" cy="75" r="52" fill="#ffc573"/>
+<path fill="#24616a" d="M0 160L110 68 168 113 242 52 301 134 410 53 460 93V160"/>
+<path fill="#34988d" d="M60 160L158 103 202 121 287 27 404 160"/>
+<path fill="#b4efe2" d="M245 73L287 27 330 76 292 59 279 70 272 58Z"/>
+<path fill="#15776f" d="M283 160L361 101 389 120 460 83V160"/>
+<path stroke="white" stroke-width="2" stroke-dasharray="4 5" fill="none" d="M118 164Q195 139 230 139T263 113Q206 101 287 76"/>
+<path stroke="white" stroke-width="2" d="M287 29V5"/><path fill="#fb8565" d="M288 5L315 12 288 19Z"/>
+</svg>
+<div class="stats"><small>学習の進捗　 /　GOAL 800</small><div id="score" class="row"></div><div class="track"><i id="bar"></i></div></div>
+</section>
+<nav id="nav"></nav><div id="quiz"></div>
+</main>
+<footer id="note"></footer>
+<dialog id="picker"></dialog>
+<!--APP-->
+</html>
